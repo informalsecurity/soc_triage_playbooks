@@ -1,0 +1,1076 @@
+{
+  "id": "o365-user-bulk-download-investigation",
+  "title": "O365 User Bulk File Download / Zip Exfiltration Investigation",
+  "version": "1.4.0-test",
+  "detectionType": "Microsoft 365 - Suspicious SharePoint/OneDrive bulk download by user account",
+  "severityDefault": "medium",
+  "startNode": "intake",
+  "nodes": {
+    "intake": {
+      "type": "step",
+      "title": "Intake and capture core facts",
+      "description": "A bulk-download alert fires when a user account pulls an unusual volume of files from SharePoint or OneDrive. The most common legitimate cause is a user selecting a folder in the web UI and clicking Download, which SharePoint packages into a .zip. The malicious version is an attacker using a stolen session, token or password to exfiltrate data AS the user. Because the activity runs under a valid account, it often looks normal until you check WHERE the session came from.\n\nConfirm this is a new detection (not a duplicate of an open case, and check for sibling alerts on other users in the same hour, which can mean a phishing campaign) and record:\n\n* Source platform and exact alert name (Defender XDR, Defender for Cloud Apps, Purview, Entra Identity Protection).\n* The user: UPN, display name, Entra object ID (GUID), role, normal working hours and location.\n* Alert time, and whether the platform took any action (session revoked, user flagged risky, detect-only).\n* The site(s) or folder(s) named in the alert.\n\nTIME ZONES: Advanced Hunting results are always UTC. Entra and the Defender portal display in your configured zone (Eastern = UTC-5). Convert everything to UTC before comparing.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Incidents & alerts > open the alert > note the user, timestamps and any linked alerts.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC.\n* Defender: Assets > Identities > [user] for the user's timeline, alerts and risk across Defender.",
+      "evidence": [
+        {
+          "label": "Source platform, alert name, and action taken",
+          "prompt": "Source platform, alert name, and action taken",
+          "text": "Source platform, alert name, and action taken",
+          "name": "Source platform, alert name, and action taken",
+          "placeholder": "Source platform, alert name, and action taken",
+          "id": "intake_1"
+        },
+        {
+          "label": "User UPN / display name / Object ID / role",
+          "prompt": "User UPN / display name / Object ID / role",
+          "text": "User UPN / display name / Object ID / role",
+          "name": "User UPN / display name / Object ID / role",
+          "placeholder": "User UPN / display name / Object ID / role",
+          "id": "intake_2"
+        },
+        {
+          "label": "Alert time (UTC) and sibling alerts",
+          "prompt": "Alert time (UTC) and sibling alerts",
+          "text": "Alert time (UTC) and sibling alerts",
+          "name": "Alert time (UTC) and sibling alerts",
+          "placeholder": "Alert time (UTC) and sibling alerts",
+          "id": "intake_3"
+        },
+        {
+          "label": "Site(s) / folder(s) referenced in the alert",
+          "prompt": "Site(s) / folder(s) referenced in the alert",
+          "text": "Site(s) / folder(s) referenced in the alert",
+          "name": "Site(s) / folder(s) referenced in the alert",
+          "placeholder": "Site(s) / folder(s) referenced in the alert",
+          "id": "intake_4"
+        }
+      ],
+      "next": "scope_user_downloads",
+      "kind": "step",
+      "id": "intake",
+      "body": "A bulk-download alert fires when a user account pulls an unusual volume of files from SharePoint or OneDrive. The most common legitimate cause is a user selecting a folder in the web UI and clicking Download, which SharePoint packages into a .zip. The malicious version is an attacker using a stolen session, token or password to exfiltrate data AS the user. Because the activity runs under a valid account, it often looks normal until you check WHERE the session came from.\n\nConfirm this is a new detection (not a duplicate of an open case, and check for sibling alerts on other users in the same hour, which can mean a phishing campaign) and record:\n\n* Source platform and exact alert name (Defender XDR, Defender for Cloud Apps, Purview, Entra Identity Protection).\n* The user: UPN, display name, Entra object ID (GUID), role, normal working hours and location.\n* Alert time, and whether the platform took any action (session revoked, user flagged risky, detect-only).\n* The site(s) or folder(s) named in the alert.\n\nTIME ZONES: Advanced Hunting results are always UTC. Entra and the Defender portal display in your configured zone (Eastern = UTC-5). Convert everything to UTC before comparing.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Incidents & alerts > open the alert > note the user, timestamps and any linked alerts.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC.\n* Defender: Assets > Identities > [user] for the user's timeline, alerts and risk across Defender.",
+      "content": "A bulk-download alert fires when a user account pulls an unusual volume of files from SharePoint or OneDrive. The most common legitimate cause is a user selecting a folder in the web UI and clicking Download, which SharePoint packages into a .zip. The malicious version is an attacker using a stolen session, token or password to exfiltrate data AS the user. Because the activity runs under a valid account, it often looks normal until you check WHERE the session came from.\n\nConfirm this is a new detection (not a duplicate of an open case, and check for sibling alerts on other users in the same hour, which can mean a phishing campaign) and record:\n\n* Source platform and exact alert name (Defender XDR, Defender for Cloud Apps, Purview, Entra Identity Protection).\n* The user: UPN, display name, Entra object ID (GUID), role, normal working hours and location.\n* Alert time, and whether the platform took any action (session revoked, user flagged risky, detect-only).\n* The site(s) or folder(s) named in the alert.\n\nTIME ZONES: Advanced Hunting results are always UTC. Entra and the Defender portal display in your configured zone (Eastern = UTC-5). Convert everything to UTC before comparing.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Incidents & alerts > open the alert > note the user, timestamps and any linked alerts.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC.\n* Defender: Assets > Identities > [user] for the user's timeline, alerts and risk across Defender.",
+      "text": "A bulk-download alert fires when a user account pulls an unusual volume of files from SharePoint or OneDrive. The most common legitimate cause is a user selecting a folder in the web UI and clicking Download, which SharePoint packages into a .zip. The malicious version is an attacker using a stolen session, token or password to exfiltrate data AS the user. Because the activity runs under a valid account, it often looks normal until you check WHERE the session came from.\n\nConfirm this is a new detection (not a duplicate of an open case, and check for sibling alerts on other users in the same hour, which can mean a phishing campaign) and record:\n\n* Source platform and exact alert name (Defender XDR, Defender for Cloud Apps, Purview, Entra Identity Protection).\n* The user: UPN, display name, Entra object ID (GUID), role, normal working hours and location.\n* Alert time, and whether the platform took any action (session revoked, user flagged risky, detect-only).\n* The site(s) or folder(s) named in the alert.\n\nTIME ZONES: Advanced Hunting results are always UTC. Entra and the Defender portal display in your configured zone (Eastern = UTC-5). Convert everything to UTC before comparing.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Incidents & alerts > open the alert > note the user, timestamps and any linked alerts.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC.\n* Defender: Assets > Identities > [user] for the user's timeline, alerts and risk across Defender.",
+      "details": "A bulk-download alert fires when a user account pulls an unusual volume of files from SharePoint or OneDrive. The most common legitimate cause is a user selecting a folder in the web UI and clicking Download, which SharePoint packages into a .zip. The malicious version is an attacker using a stolen session, token or password to exfiltrate data AS the user. Because the activity runs under a valid account, it often looks normal until you check WHERE the session came from.\n\nConfirm this is a new detection (not a duplicate of an open case, and check for sibling alerts on other users in the same hour, which can mean a phishing campaign) and record:\n\n* Source platform and exact alert name (Defender XDR, Defender for Cloud Apps, Purview, Entra Identity Protection).\n* The user: UPN, display name, Entra object ID (GUID), role, normal working hours and location.\n* Alert time, and whether the platform took any action (session revoked, user flagged risky, detect-only).\n* The site(s) or folder(s) named in the alert.\n\nTIME ZONES: Advanced Hunting results are always UTC. Entra and the Defender portal display in your configured zone (Eastern = UTC-5). Convert everything to UTC before comparing.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Incidents & alerts > open the alert > note the user, timestamps and any linked alerts.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC.\n* Defender: Assets > Identities > [user] for the user's timeline, alerts and risk across Defender.",
+      "guidance": "A bulk-download alert fires when a user account pulls an unusual volume of files from SharePoint or OneDrive. The most common legitimate cause is a user selecting a folder in the web UI and clicking Download, which SharePoint packages into a .zip. The malicious version is an attacker using a stolen session, token or password to exfiltrate data AS the user. Because the activity runs under a valid account, it often looks normal until you check WHERE the session came from.\n\nConfirm this is a new detection (not a duplicate of an open case, and check for sibling alerts on other users in the same hour, which can mean a phishing campaign) and record:\n\n* Source platform and exact alert name (Defender XDR, Defender for Cloud Apps, Purview, Entra Identity Protection).\n* The user: UPN, display name, Entra object ID (GUID), role, normal working hours and location.\n* Alert time, and whether the platform took any action (session revoked, user flagged risky, detect-only).\n* The site(s) or folder(s) named in the alert.\n\nTIME ZONES: Advanced Hunting results are always UTC. Entra and the Defender portal display in your configured zone (Eastern = UTC-5). Convert everything to UTC before comparing.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Incidents & alerts > open the alert > note the user, timestamps and any linked alerts.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC.\n* Defender: Assets > Identities > [user] for the user's timeline, alerts and risk across Defender.",
+      "instructions": "A bulk-download alert fires when a user account pulls an unusual volume of files from SharePoint or OneDrive. The most common legitimate cause is a user selecting a folder in the web UI and clicking Download, which SharePoint packages into a .zip. The malicious version is an attacker using a stolen session, token or password to exfiltrate data AS the user. Because the activity runs under a valid account, it often looks normal until you check WHERE the session came from.\n\nConfirm this is a new detection (not a duplicate of an open case, and check for sibling alerts on other users in the same hour, which can mean a phishing campaign) and record:\n\n* Source platform and exact alert name (Defender XDR, Defender for Cloud Apps, Purview, Entra Identity Protection).\n* The user: UPN, display name, Entra object ID (GUID), role, normal working hours and location.\n* Alert time, and whether the platform took any action (session revoked, user flagged risky, detect-only).\n* The site(s) or folder(s) named in the alert.\n\nTIME ZONES: Advanced Hunting results are always UTC. Entra and the Defender portal display in your configured zone (Eastern = UTC-5). Convert everything to UTC before comparing.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Incidents & alerts > open the alert > note the user, timestamps and any linked alerts.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC.\n* Defender: Assets > Identities > [user] for the user's timeline, alerts and risk across Defender.",
+      "nextNode": "scope_user_downloads",
+      "nextStep": "scope_user_downloads",
+      "onComplete": "scope_user_downloads",
+      "then": "scope_user_downloads"
+    },
+    "scope_user_downloads": {
+      "type": "step",
+      "title": "Scope the user's SharePoint/OneDrive activity",
+      "description": "Pull every download, sync, access and sharing event for the user from Defender Advanced Hunting. This is the cloud-side record of what the account actually touched; endpoint telemetry will NOT show it.\n\nRun the query below and record:\n\n* T0: the earliest timestamp of the download burst (UTC).\n* Volume: total events and unique files.\n* The IPAddress, ISP, CountryCode and UserAgent on the events around T0.\n* Which sites / folders were hit.\n\nKEY POINTS:\n\n* FileAccessed counts as exposure. Token or API access can read a whole file while logging only FileAccessed.\n* If no rows return but you expected some, AccountDisplayName may not match the UPN. Swap that line for AccountId == \"<Object ID GUID>\".\n* Export caps at 10,000 rows. If you hit it, split the date range.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Hunting > Advanced hunting. Replace user@client.com, run, then Export > Export to CSV.\n* Save it for reuse: Save > Save as > Shared queries. Find it later under the Queries tab > Shared queries.\n* Table: CloudAppEvents (Schema tab > Apps & identities). Holds about 30 days.\n\nQUERY:\n\nlet User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "evidence": [
+        {
+          "label": "T0 - download burst start (UTC)",
+          "prompt": "T0 - download burst start (UTC)",
+          "text": "T0 - download burst start (UTC)",
+          "name": "T0 - download burst start (UTC)",
+          "placeholder": "T0 - download burst start (UTC)",
+          "id": "scope_user_downloads_1"
+        },
+        {
+          "label": "Total events / unique files",
+          "prompt": "Total events / unique files",
+          "text": "Total events / unique files",
+          "name": "Total events / unique files",
+          "placeholder": "Total events / unique files",
+          "id": "scope_user_downloads_2"
+        },
+        {
+          "label": "Source IP(s) / ISP / country",
+          "prompt": "Source IP(s) / ISP / country",
+          "text": "Source IP(s) / ISP / country",
+          "name": "Source IP(s) / ISP / country",
+          "placeholder": "Source IP(s) / ISP / country",
+          "id": "scope_user_downloads_3"
+        },
+        {
+          "label": "User agent(s) observed",
+          "prompt": "User agent(s) observed",
+          "text": "User agent(s) observed",
+          "name": "User agent(s) observed",
+          "placeholder": "User agent(s) observed",
+          "id": "scope_user_downloads_4"
+        },
+        {
+          "label": "Sites / folders involved",
+          "prompt": "Sites / folders involved",
+          "text": "Sites / folders involved",
+          "name": "Sites / folders involved",
+          "placeholder": "Sites / folders involved",
+          "id": "scope_user_downloads_5"
+        },
+        {
+          "label": "Exported CSV filename",
+          "prompt": "Exported CSV filename",
+          "text": "Exported CSV filename",
+          "name": "Exported CSV filename",
+          "placeholder": "Exported CSV filename",
+          "id": "scope_user_downloads_6"
+        }
+      ],
+      "next": "results_returned",
+      "query": "let User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "kind": "step",
+      "id": "scope_user_downloads",
+      "body": "Pull every download, sync, access and sharing event for the user from Defender Advanced Hunting. This is the cloud-side record of what the account actually touched; endpoint telemetry will NOT show it.\n\nRun the query below and record:\n\n* T0: the earliest timestamp of the download burst (UTC).\n* Volume: total events and unique files.\n* The IPAddress, ISP, CountryCode and UserAgent on the events around T0.\n* Which sites / folders were hit.\n\nKEY POINTS:\n\n* FileAccessed counts as exposure. Token or API access can read a whole file while logging only FileAccessed.\n* If no rows return but you expected some, AccountDisplayName may not match the UPN. Swap that line for AccountId == \"<Object ID GUID>\".\n* Export caps at 10,000 rows. If you hit it, split the date range.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Hunting > Advanced hunting. Replace user@client.com, run, then Export > Export to CSV.\n* Save it for reuse: Save > Save as > Shared queries. Find it later under the Queries tab > Shared queries.\n* Table: CloudAppEvents (Schema tab > Apps & identities). Holds about 30 days.\n\nQUERY:\n\nlet User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "content": "Pull every download, sync, access and sharing event for the user from Defender Advanced Hunting. This is the cloud-side record of what the account actually touched; endpoint telemetry will NOT show it.\n\nRun the query below and record:\n\n* T0: the earliest timestamp of the download burst (UTC).\n* Volume: total events and unique files.\n* The IPAddress, ISP, CountryCode and UserAgent on the events around T0.\n* Which sites / folders were hit.\n\nKEY POINTS:\n\n* FileAccessed counts as exposure. Token or API access can read a whole file while logging only FileAccessed.\n* If no rows return but you expected some, AccountDisplayName may not match the UPN. Swap that line for AccountId == \"<Object ID GUID>\".\n* Export caps at 10,000 rows. If you hit it, split the date range.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Hunting > Advanced hunting. Replace user@client.com, run, then Export > Export to CSV.\n* Save it for reuse: Save > Save as > Shared queries. Find it later under the Queries tab > Shared queries.\n* Table: CloudAppEvents (Schema tab > Apps & identities). Holds about 30 days.\n\nQUERY:\n\nlet User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "text": "Pull every download, sync, access and sharing event for the user from Defender Advanced Hunting. This is the cloud-side record of what the account actually touched; endpoint telemetry will NOT show it.\n\nRun the query below and record:\n\n* T0: the earliest timestamp of the download burst (UTC).\n* Volume: total events and unique files.\n* The IPAddress, ISP, CountryCode and UserAgent on the events around T0.\n* Which sites / folders were hit.\n\nKEY POINTS:\n\n* FileAccessed counts as exposure. Token or API access can read a whole file while logging only FileAccessed.\n* If no rows return but you expected some, AccountDisplayName may not match the UPN. Swap that line for AccountId == \"<Object ID GUID>\".\n* Export caps at 10,000 rows. If you hit it, split the date range.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Hunting > Advanced hunting. Replace user@client.com, run, then Export > Export to CSV.\n* Save it for reuse: Save > Save as > Shared queries. Find it later under the Queries tab > Shared queries.\n* Table: CloudAppEvents (Schema tab > Apps & identities). Holds about 30 days.\n\nQUERY:\n\nlet User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "details": "Pull every download, sync, access and sharing event for the user from Defender Advanced Hunting. This is the cloud-side record of what the account actually touched; endpoint telemetry will NOT show it.\n\nRun the query below and record:\n\n* T0: the earliest timestamp of the download burst (UTC).\n* Volume: total events and unique files.\n* The IPAddress, ISP, CountryCode and UserAgent on the events around T0.\n* Which sites / folders were hit.\n\nKEY POINTS:\n\n* FileAccessed counts as exposure. Token or API access can read a whole file while logging only FileAccessed.\n* If no rows return but you expected some, AccountDisplayName may not match the UPN. Swap that line for AccountId == \"<Object ID GUID>\".\n* Export caps at 10,000 rows. If you hit it, split the date range.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Hunting > Advanced hunting. Replace user@client.com, run, then Export > Export to CSV.\n* Save it for reuse: Save > Save as > Shared queries. Find it later under the Queries tab > Shared queries.\n* Table: CloudAppEvents (Schema tab > Apps & identities). Holds about 30 days.\n\nQUERY:\n\nlet User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "guidance": "Pull every download, sync, access and sharing event for the user from Defender Advanced Hunting. This is the cloud-side record of what the account actually touched; endpoint telemetry will NOT show it.\n\nRun the query below and record:\n\n* T0: the earliest timestamp of the download burst (UTC).\n* Volume: total events and unique files.\n* The IPAddress, ISP, CountryCode and UserAgent on the events around T0.\n* Which sites / folders were hit.\n\nKEY POINTS:\n\n* FileAccessed counts as exposure. Token or API access can read a whole file while logging only FileAccessed.\n* If no rows return but you expected some, AccountDisplayName may not match the UPN. Swap that line for AccountId == \"<Object ID GUID>\".\n* Export caps at 10,000 rows. If you hit it, split the date range.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Hunting > Advanced hunting. Replace user@client.com, run, then Export > Export to CSV.\n* Save it for reuse: Save > Save as > Shared queries. Find it later under the Queries tab > Shared queries.\n* Table: CloudAppEvents (Schema tab > Apps & identities). Holds about 30 days.\n\nQUERY:\n\nlet User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "instructions": "Pull every download, sync, access and sharing event for the user from Defender Advanced Hunting. This is the cloud-side record of what the account actually touched; endpoint telemetry will NOT show it.\n\nRun the query below and record:\n\n* T0: the earliest timestamp of the download burst (UTC).\n* Volume: total events and unique files.\n* The IPAddress, ISP, CountryCode and UserAgent on the events around T0.\n* Which sites / folders were hit.\n\nKEY POINTS:\n\n* FileAccessed counts as exposure. Token or API access can read a whole file while logging only FileAccessed.\n* If no rows return but you expected some, AccountDisplayName may not match the UPN. Swap that line for AccountId == \"<Object ID GUID>\".\n* Export caps at 10,000 rows. If you hit it, split the date range.\n\nWHERE TO FIND IT:\n\n* Defender: security.microsoft.com > Hunting > Advanced hunting. Replace user@client.com, run, then Export > Export to CSV.\n* Save it for reuse: Save > Save as > Shared queries. Find it later under the Queries tab > Shared queries.\n* Table: CloudAppEvents (Schema tab > Apps & identities). Holds about 30 days.\n\nQUERY:\n\nlet User = \"user@client.com\";\nCloudAppEvents\n| where Timestamp > ago(30d)\n| where Application in (\"Microsoft OneDrive for Business\", \"Microsoft SharePoint Online\")\n| where AccountId =~ User or AccountDisplayName has User\n       or tostring(RawEventData.UserId) =~ User\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FileSyncDownloadedPartial\",\n                       \"FileAccessed\", \"FileCopied\", \"FileUploaded\", \"AnonymousLinkCreated\", \"SharingSet\")\n| extend FileName  = tostring(RawEventData.SourceFileName),\n         SiteUrl   = tostring(RawEventData.SiteUrl),\n         UserAgent = tostring(RawEventData.UserAgent)\n| project Timestamp, ActionType, FileName, SiteUrl, IPAddress, CountryCode, ISP, UserAgent\n| order by Timestamp desc",
+      "nextNode": "results_returned",
+      "nextStep": "results_returned",
+      "onComplete": "results_returned",
+      "then": "results_returned"
+    },
+    "results_returned": {
+      "type": "decision",
+      "title": "Did the query return activity for the user?",
+      "description": "* Yes: continue to user-agent classification.\n* No: CloudAppEvents is empty or Defender for Cloud Apps is not connected for this tenant. Pull the raw audit log from Purview instead.",
+      "options": [
+        {
+          "label": "Yes - activity found",
+          "next": "classify_user_agent",
+          "text": "Yes - activity found",
+          "nextNode": "classify_user_agent",
+          "target": "classify_user_agent",
+          "goto": "classify_user_agent"
+        },
+        {
+          "label": "No results / CloudAppEvents not available",
+          "next": "purview_audit_search",
+          "text": "No results / CloudAppEvents not available",
+          "nextNode": "purview_audit_search",
+          "target": "purview_audit_search",
+          "goto": "purview_audit_search"
+        }
+      ],
+      "kind": "decision",
+      "id": "results_returned",
+      "body": "* Yes: continue to user-agent classification.\n* No: CloudAppEvents is empty or Defender for Cloud Apps is not connected for this tenant. Pull the raw audit log from Purview instead.",
+      "content": "* Yes: continue to user-agent classification.\n* No: CloudAppEvents is empty or Defender for Cloud Apps is not connected for this tenant. Pull the raw audit log from Purview instead.",
+      "text": "* Yes: continue to user-agent classification.\n* No: CloudAppEvents is empty or Defender for Cloud Apps is not connected for this tenant. Pull the raw audit log from Purview instead.",
+      "details": "* Yes: continue to user-agent classification.\n* No: CloudAppEvents is empty or Defender for Cloud Apps is not connected for this tenant. Pull the raw audit log from Purview instead.",
+      "guidance": "* Yes: continue to user-agent classification.\n* No: CloudAppEvents is empty or Defender for Cloud Apps is not connected for this tenant. Pull the raw audit log from Purview instead.",
+      "instructions": "* Yes: continue to user-agent classification.\n* No: CloudAppEvents is empty or Defender for Cloud Apps is not connected for this tenant. Pull the raw audit log from Purview instead.",
+      "evidence": [],
+      "choices": [
+        {
+          "label": "Yes - activity found",
+          "next": "classify_user_agent",
+          "text": "Yes - activity found",
+          "nextNode": "classify_user_agent",
+          "target": "classify_user_agent",
+          "goto": "classify_user_agent"
+        },
+        {
+          "label": "No results / CloudAppEvents not available",
+          "next": "purview_audit_search",
+          "text": "No results / CloudAppEvents not available",
+          "nextNode": "purview_audit_search",
+          "target": "purview_audit_search",
+          "goto": "purview_audit_search"
+        }
+      ],
+      "branches": [
+        {
+          "label": "Yes - activity found",
+          "next": "classify_user_agent",
+          "text": "Yes - activity found",
+          "nextNode": "classify_user_agent",
+          "target": "classify_user_agent",
+          "goto": "classify_user_agent"
+        },
+        {
+          "label": "No results / CloudAppEvents not available",
+          "next": "purview_audit_search",
+          "text": "No results / CloudAppEvents not available",
+          "nextNode": "purview_audit_search",
+          "target": "purview_audit_search",
+          "goto": "purview_audit_search"
+        }
+      ]
+    },
+    "purview_audit_search": {
+      "type": "step",
+      "title": "Pull the raw audit log from Purview",
+      "description": "Purview Audit is the raw Microsoft 365 audit log that CloudAppEvents is built from. It does not depend on Defender for Cloud Apps or MDE coverage, retains 180 days (Audit Standard), and holds the IP, client, session ID and file for each event.\n\nRun the search and record the same facts as the hunt step:\n\n* T0, IP(s), user agent(s), and session ID(s) for the download burst.\n* Folder and file names.\n\nHOW TO RUN IT:\n\n* Date range: 30 minutes before the suspected start through several hours after. Check whether the field label says UTC.\n* Users: the user's UPN.\n* Leave Activities and Record types BLANK so you capture sign-ins, file access, mailbox and admin changes together.\n* Search takes 5-20 minutes. Export to CSV when done.\n\nREADING THE EXPORT: the useful fields are inside the AuditData JSON column: CreationTime, Operation, ClientIP, UserAgent, SourceFileName, SourceRelativeUrl, SiteUrl, DeviceDisplayName, IsManagedDevice, AppAccessContext.AADSessionId.\n\nWHERE TO FIND IT:\n\n* Purview: purview.microsoft.com > Solutions > Audit > New search.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents holds the same SharePoint/OneDrive events for 30 days if Defender for Cloud Apps is connected.",
+      "evidence": [
+        {
+          "label": "Search date range used (UTC)",
+          "prompt": "Search date range used (UTC)",
+          "text": "Search date range used (UTC)",
+          "name": "Search date range used (UTC)",
+          "placeholder": "Search date range used (UTC)",
+          "id": "purview_audit_search_1"
+        },
+        {
+          "label": "T0 - download burst start (UTC)",
+          "prompt": "T0 - download burst start (UTC)",
+          "text": "T0 - download burst start (UTC)",
+          "name": "T0 - download burst start (UTC)",
+          "placeholder": "T0 - download burst start (UTC)",
+          "id": "purview_audit_search_2"
+        },
+        {
+          "label": "Source IP(s) / user agent(s)",
+          "prompt": "Source IP(s) / user agent(s)",
+          "text": "Source IP(s) / user agent(s)",
+          "name": "Source IP(s) / user agent(s)",
+          "placeholder": "Source IP(s) / user agent(s)",
+          "id": "purview_audit_search_3"
+        },
+        {
+          "label": "Session ID(s) on download events",
+          "prompt": "Session ID(s) on download events",
+          "text": "Session ID(s) on download events",
+          "name": "Session ID(s) on download events",
+          "placeholder": "Session ID(s) on download events",
+          "id": "purview_audit_search_4"
+        },
+        {
+          "label": "Export filename",
+          "prompt": "Export filename",
+          "text": "Export filename",
+          "name": "Export filename",
+          "placeholder": "Export filename",
+          "id": "purview_audit_search_5"
+        }
+      ],
+      "next": "classify_user_agent",
+      "kind": "step",
+      "id": "purview_audit_search",
+      "body": "Purview Audit is the raw Microsoft 365 audit log that CloudAppEvents is built from. It does not depend on Defender for Cloud Apps or MDE coverage, retains 180 days (Audit Standard), and holds the IP, client, session ID and file for each event.\n\nRun the search and record the same facts as the hunt step:\n\n* T0, IP(s), user agent(s), and session ID(s) for the download burst.\n* Folder and file names.\n\nHOW TO RUN IT:\n\n* Date range: 30 minutes before the suspected start through several hours after. Check whether the field label says UTC.\n* Users: the user's UPN.\n* Leave Activities and Record types BLANK so you capture sign-ins, file access, mailbox and admin changes together.\n* Search takes 5-20 minutes. Export to CSV when done.\n\nREADING THE EXPORT: the useful fields are inside the AuditData JSON column: CreationTime, Operation, ClientIP, UserAgent, SourceFileName, SourceRelativeUrl, SiteUrl, DeviceDisplayName, IsManagedDevice, AppAccessContext.AADSessionId.\n\nWHERE TO FIND IT:\n\n* Purview: purview.microsoft.com > Solutions > Audit > New search.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents holds the same SharePoint/OneDrive events for 30 days if Defender for Cloud Apps is connected.",
+      "content": "Purview Audit is the raw Microsoft 365 audit log that CloudAppEvents is built from. It does not depend on Defender for Cloud Apps or MDE coverage, retains 180 days (Audit Standard), and holds the IP, client, session ID and file for each event.\n\nRun the search and record the same facts as the hunt step:\n\n* T0, IP(s), user agent(s), and session ID(s) for the download burst.\n* Folder and file names.\n\nHOW TO RUN IT:\n\n* Date range: 30 minutes before the suspected start through several hours after. Check whether the field label says UTC.\n* Users: the user's UPN.\n* Leave Activities and Record types BLANK so you capture sign-ins, file access, mailbox and admin changes together.\n* Search takes 5-20 minutes. Export to CSV when done.\n\nREADING THE EXPORT: the useful fields are inside the AuditData JSON column: CreationTime, Operation, ClientIP, UserAgent, SourceFileName, SourceRelativeUrl, SiteUrl, DeviceDisplayName, IsManagedDevice, AppAccessContext.AADSessionId.\n\nWHERE TO FIND IT:\n\n* Purview: purview.microsoft.com > Solutions > Audit > New search.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents holds the same SharePoint/OneDrive events for 30 days if Defender for Cloud Apps is connected.",
+      "text": "Purview Audit is the raw Microsoft 365 audit log that CloudAppEvents is built from. It does not depend on Defender for Cloud Apps or MDE coverage, retains 180 days (Audit Standard), and holds the IP, client, session ID and file for each event.\n\nRun the search and record the same facts as the hunt step:\n\n* T0, IP(s), user agent(s), and session ID(s) for the download burst.\n* Folder and file names.\n\nHOW TO RUN IT:\n\n* Date range: 30 minutes before the suspected start through several hours after. Check whether the field label says UTC.\n* Users: the user's UPN.\n* Leave Activities and Record types BLANK so you capture sign-ins, file access, mailbox and admin changes together.\n* Search takes 5-20 minutes. Export to CSV when done.\n\nREADING THE EXPORT: the useful fields are inside the AuditData JSON column: CreationTime, Operation, ClientIP, UserAgent, SourceFileName, SourceRelativeUrl, SiteUrl, DeviceDisplayName, IsManagedDevice, AppAccessContext.AADSessionId.\n\nWHERE TO FIND IT:\n\n* Purview: purview.microsoft.com > Solutions > Audit > New search.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents holds the same SharePoint/OneDrive events for 30 days if Defender for Cloud Apps is connected.",
+      "details": "Purview Audit is the raw Microsoft 365 audit log that CloudAppEvents is built from. It does not depend on Defender for Cloud Apps or MDE coverage, retains 180 days (Audit Standard), and holds the IP, client, session ID and file for each event.\n\nRun the search and record the same facts as the hunt step:\n\n* T0, IP(s), user agent(s), and session ID(s) for the download burst.\n* Folder and file names.\n\nHOW TO RUN IT:\n\n* Date range: 30 minutes before the suspected start through several hours after. Check whether the field label says UTC.\n* Users: the user's UPN.\n* Leave Activities and Record types BLANK so you capture sign-ins, file access, mailbox and admin changes together.\n* Search takes 5-20 minutes. Export to CSV when done.\n\nREADING THE EXPORT: the useful fields are inside the AuditData JSON column: CreationTime, Operation, ClientIP, UserAgent, SourceFileName, SourceRelativeUrl, SiteUrl, DeviceDisplayName, IsManagedDevice, AppAccessContext.AADSessionId.\n\nWHERE TO FIND IT:\n\n* Purview: purview.microsoft.com > Solutions > Audit > New search.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents holds the same SharePoint/OneDrive events for 30 days if Defender for Cloud Apps is connected.",
+      "guidance": "Purview Audit is the raw Microsoft 365 audit log that CloudAppEvents is built from. It does not depend on Defender for Cloud Apps or MDE coverage, retains 180 days (Audit Standard), and holds the IP, client, session ID and file for each event.\n\nRun the search and record the same facts as the hunt step:\n\n* T0, IP(s), user agent(s), and session ID(s) for the download burst.\n* Folder and file names.\n\nHOW TO RUN IT:\n\n* Date range: 30 minutes before the suspected start through several hours after. Check whether the field label says UTC.\n* Users: the user's UPN.\n* Leave Activities and Record types BLANK so you capture sign-ins, file access, mailbox and admin changes together.\n* Search takes 5-20 minutes. Export to CSV when done.\n\nREADING THE EXPORT: the useful fields are inside the AuditData JSON column: CreationTime, Operation, ClientIP, UserAgent, SourceFileName, SourceRelativeUrl, SiteUrl, DeviceDisplayName, IsManagedDevice, AppAccessContext.AADSessionId.\n\nWHERE TO FIND IT:\n\n* Purview: purview.microsoft.com > Solutions > Audit > New search.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents holds the same SharePoint/OneDrive events for 30 days if Defender for Cloud Apps is connected.",
+      "instructions": "Purview Audit is the raw Microsoft 365 audit log that CloudAppEvents is built from. It does not depend on Defender for Cloud Apps or MDE coverage, retains 180 days (Audit Standard), and holds the IP, client, session ID and file for each event.\n\nRun the search and record the same facts as the hunt step:\n\n* T0, IP(s), user agent(s), and session ID(s) for the download burst.\n* Folder and file names.\n\nHOW TO RUN IT:\n\n* Date range: 30 minutes before the suspected start through several hours after. Check whether the field label says UTC.\n* Users: the user's UPN.\n* Leave Activities and Record types BLANK so you capture sign-ins, file access, mailbox and admin changes together.\n* Search takes 5-20 minutes. Export to CSV when done.\n\nREADING THE EXPORT: the useful fields are inside the AuditData JSON column: CreationTime, Operation, ClientIP, UserAgent, SourceFileName, SourceRelativeUrl, SiteUrl, DeviceDisplayName, IsManagedDevice, AppAccessContext.AADSessionId.\n\nWHERE TO FIND IT:\n\n* Purview: purview.microsoft.com > Solutions > Audit > New search.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents holds the same SharePoint/OneDrive events for 30 days if Defender for Cloud Apps is connected.",
+      "nextNode": "classify_user_agent",
+      "nextStep": "classify_user_agent",
+      "onComplete": "classify_user_agent",
+      "then": "classify_user_agent"
+    },
+    "classify_user_agent": {
+      "type": "decision",
+      "title": "Classify the user agent on the download events",
+      "description": "The UserAgent identifies the client software that made each request. It is the fastest way to separate a person clicking around from a tool pulling files in bulk.\n\nREFERENCE:\n\n* ODMTADemand-Transform_Zip/1.0: Microsoft's server-side zip builder. Someone selected multiple files or a folder in the SharePoint/OneDrive web UI and clicked Download. Each file logs one event. The IP on these rows is often a Microsoft datacenter, NOT the requester; find the browser event just before the burst for the real IP.\n* Mozilla/5.0 (Windows / Macintosh / iPhone / Android): web browser. Normal if it matches a device the user owns.\n* OneDrive/ or Microsoft SkyDriveSync: OneDrive sync client. Source of FileSyncDownloaded events.\n* Microsoft Office / MSOffice / Teams: Office desktop app or Teams Files tab.\n* ODMTA (other) / MSWAC / Microsoft.SharePoint: Microsoft background services (previews, indexing). Not user actions.\n* python-requests, curl, Go-http-client, PowerShell, rclone, aiohttp: script or CLI. Suspicious unless sanctioned automation.\n* Blank: API or token-based access (often Graph). Suspicious from an unfamiliar IP.\n* Old browser version, or Linux x86_64 from a hosting/VPN ISP: common with phishing kits, AiTM proxies and scrapers.\n\nRED FLAGS:\n\n* A UA the user would not have (Linux when they use Windows).\n* Same browser UA as the user but a new IP/country (replayed session cookie).\n* A browser UA with hundreds of files in minutes.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, UserAgent column (falls back to RawEventData.UserAgent). Use the results of the scope hunt.\n* Purview: UserAgent field inside the AuditData column of the export.",
+      "evidence": [
+        {
+          "label": "UA on download burst and classification",
+          "prompt": "UA on download burst and classification",
+          "text": "UA on download burst and classification",
+          "name": "UA on download burst and classification",
+          "placeholder": "UA on download burst and classification",
+          "id": "classify_user_agent_1"
+        },
+        {
+          "label": "Real requester IP/UA (browser event before ODMTA burst)",
+          "prompt": "Real requester IP/UA (browser event before ODMTA burst)",
+          "text": "Real requester IP/UA (browser event before ODMTA burst)",
+          "name": "Real requester IP/UA (browser event before ODMTA burst)",
+          "placeholder": "Real requester IP/UA (browser event before ODMTA burst)",
+          "id": "classify_user_agent_2"
+        },
+        {
+          "label": "Matches user's normal device? (Y/N)",
+          "prompt": "Matches user's normal device? (Y/N)",
+          "text": "Matches user's normal device? (Y/N)",
+          "name": "Matches user's normal device? (Y/N)",
+          "placeholder": "Matches user's normal device? (Y/N)",
+          "id": "classify_user_agent_3"
+        }
+      ],
+      "options": [
+        {
+          "label": "Normal client (ODMTA zip, browser, Office, OneDrive sync)",
+          "next": "identify_originating_session",
+          "text": "Normal client (ODMTA zip, browser, Office, OneDrive sync)",
+          "nextNode": "identify_originating_session",
+          "target": "identify_originating_session",
+          "goto": "identify_originating_session"
+        },
+        {
+          "label": "Script, CLI, blank, spoofed or out-of-place UA",
+          "next": "identify_originating_session",
+          "severity": "high",
+          "text": "Script, CLI, blank, spoofed or out-of-place UA",
+          "nextNode": "identify_originating_session",
+          "target": "identify_originating_session",
+          "goto": "identify_originating_session"
+        }
+      ],
+      "kind": "decision",
+      "id": "classify_user_agent",
+      "body": "The UserAgent identifies the client software that made each request. It is the fastest way to separate a person clicking around from a tool pulling files in bulk.\n\nREFERENCE:\n\n* ODMTADemand-Transform_Zip/1.0: Microsoft's server-side zip builder. Someone selected multiple files or a folder in the SharePoint/OneDrive web UI and clicked Download. Each file logs one event. The IP on these rows is often a Microsoft datacenter, NOT the requester; find the browser event just before the burst for the real IP.\n* Mozilla/5.0 (Windows / Macintosh / iPhone / Android): web browser. Normal if it matches a device the user owns.\n* OneDrive/ or Microsoft SkyDriveSync: OneDrive sync client. Source of FileSyncDownloaded events.\n* Microsoft Office / MSOffice / Teams: Office desktop app or Teams Files tab.\n* ODMTA (other) / MSWAC / Microsoft.SharePoint: Microsoft background services (previews, indexing). Not user actions.\n* python-requests, curl, Go-http-client, PowerShell, rclone, aiohttp: script or CLI. Suspicious unless sanctioned automation.\n* Blank: API or token-based access (often Graph). Suspicious from an unfamiliar IP.\n* Old browser version, or Linux x86_64 from a hosting/VPN ISP: common with phishing kits, AiTM proxies and scrapers.\n\nRED FLAGS:\n\n* A UA the user would not have (Linux when they use Windows).\n* Same browser UA as the user but a new IP/country (replayed session cookie).\n* A browser UA with hundreds of files in minutes.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, UserAgent column (falls back to RawEventData.UserAgent). Use the results of the scope hunt.\n* Purview: UserAgent field inside the AuditData column of the export.",
+      "content": "The UserAgent identifies the client software that made each request. It is the fastest way to separate a person clicking around from a tool pulling files in bulk.\n\nREFERENCE:\n\n* ODMTADemand-Transform_Zip/1.0: Microsoft's server-side zip builder. Someone selected multiple files or a folder in the SharePoint/OneDrive web UI and clicked Download. Each file logs one event. The IP on these rows is often a Microsoft datacenter, NOT the requester; find the browser event just before the burst for the real IP.\n* Mozilla/5.0 (Windows / Macintosh / iPhone / Android): web browser. Normal if it matches a device the user owns.\n* OneDrive/ or Microsoft SkyDriveSync: OneDrive sync client. Source of FileSyncDownloaded events.\n* Microsoft Office / MSOffice / Teams: Office desktop app or Teams Files tab.\n* ODMTA (other) / MSWAC / Microsoft.SharePoint: Microsoft background services (previews, indexing). Not user actions.\n* python-requests, curl, Go-http-client, PowerShell, rclone, aiohttp: script or CLI. Suspicious unless sanctioned automation.\n* Blank: API or token-based access (often Graph). Suspicious from an unfamiliar IP.\n* Old browser version, or Linux x86_64 from a hosting/VPN ISP: common with phishing kits, AiTM proxies and scrapers.\n\nRED FLAGS:\n\n* A UA the user would not have (Linux when they use Windows).\n* Same browser UA as the user but a new IP/country (replayed session cookie).\n* A browser UA with hundreds of files in minutes.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, UserAgent column (falls back to RawEventData.UserAgent). Use the results of the scope hunt.\n* Purview: UserAgent field inside the AuditData column of the export.",
+      "text": "The UserAgent identifies the client software that made each request. It is the fastest way to separate a person clicking around from a tool pulling files in bulk.\n\nREFERENCE:\n\n* ODMTADemand-Transform_Zip/1.0: Microsoft's server-side zip builder. Someone selected multiple files or a folder in the SharePoint/OneDrive web UI and clicked Download. Each file logs one event. The IP on these rows is often a Microsoft datacenter, NOT the requester; find the browser event just before the burst for the real IP.\n* Mozilla/5.0 (Windows / Macintosh / iPhone / Android): web browser. Normal if it matches a device the user owns.\n* OneDrive/ or Microsoft SkyDriveSync: OneDrive sync client. Source of FileSyncDownloaded events.\n* Microsoft Office / MSOffice / Teams: Office desktop app or Teams Files tab.\n* ODMTA (other) / MSWAC / Microsoft.SharePoint: Microsoft background services (previews, indexing). Not user actions.\n* python-requests, curl, Go-http-client, PowerShell, rclone, aiohttp: script or CLI. Suspicious unless sanctioned automation.\n* Blank: API or token-based access (often Graph). Suspicious from an unfamiliar IP.\n* Old browser version, or Linux x86_64 from a hosting/VPN ISP: common with phishing kits, AiTM proxies and scrapers.\n\nRED FLAGS:\n\n* A UA the user would not have (Linux when they use Windows).\n* Same browser UA as the user but a new IP/country (replayed session cookie).\n* A browser UA with hundreds of files in minutes.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, UserAgent column (falls back to RawEventData.UserAgent). Use the results of the scope hunt.\n* Purview: UserAgent field inside the AuditData column of the export.",
+      "details": "The UserAgent identifies the client software that made each request. It is the fastest way to separate a person clicking around from a tool pulling files in bulk.\n\nREFERENCE:\n\n* ODMTADemand-Transform_Zip/1.0: Microsoft's server-side zip builder. Someone selected multiple files or a folder in the SharePoint/OneDrive web UI and clicked Download. Each file logs one event. The IP on these rows is often a Microsoft datacenter, NOT the requester; find the browser event just before the burst for the real IP.\n* Mozilla/5.0 (Windows / Macintosh / iPhone / Android): web browser. Normal if it matches a device the user owns.\n* OneDrive/ or Microsoft SkyDriveSync: OneDrive sync client. Source of FileSyncDownloaded events.\n* Microsoft Office / MSOffice / Teams: Office desktop app or Teams Files tab.\n* ODMTA (other) / MSWAC / Microsoft.SharePoint: Microsoft background services (previews, indexing). Not user actions.\n* python-requests, curl, Go-http-client, PowerShell, rclone, aiohttp: script or CLI. Suspicious unless sanctioned automation.\n* Blank: API or token-based access (often Graph). Suspicious from an unfamiliar IP.\n* Old browser version, or Linux x86_64 from a hosting/VPN ISP: common with phishing kits, AiTM proxies and scrapers.\n\nRED FLAGS:\n\n* A UA the user would not have (Linux when they use Windows).\n* Same browser UA as the user but a new IP/country (replayed session cookie).\n* A browser UA with hundreds of files in minutes.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, UserAgent column (falls back to RawEventData.UserAgent). Use the results of the scope hunt.\n* Purview: UserAgent field inside the AuditData column of the export.",
+      "guidance": "The UserAgent identifies the client software that made each request. It is the fastest way to separate a person clicking around from a tool pulling files in bulk.\n\nREFERENCE:\n\n* ODMTADemand-Transform_Zip/1.0: Microsoft's server-side zip builder. Someone selected multiple files or a folder in the SharePoint/OneDrive web UI and clicked Download. Each file logs one event. The IP on these rows is often a Microsoft datacenter, NOT the requester; find the browser event just before the burst for the real IP.\n* Mozilla/5.0 (Windows / Macintosh / iPhone / Android): web browser. Normal if it matches a device the user owns.\n* OneDrive/ or Microsoft SkyDriveSync: OneDrive sync client. Source of FileSyncDownloaded events.\n* Microsoft Office / MSOffice / Teams: Office desktop app or Teams Files tab.\n* ODMTA (other) / MSWAC / Microsoft.SharePoint: Microsoft background services (previews, indexing). Not user actions.\n* python-requests, curl, Go-http-client, PowerShell, rclone, aiohttp: script or CLI. Suspicious unless sanctioned automation.\n* Blank: API or token-based access (often Graph). Suspicious from an unfamiliar IP.\n* Old browser version, or Linux x86_64 from a hosting/VPN ISP: common with phishing kits, AiTM proxies and scrapers.\n\nRED FLAGS:\n\n* A UA the user would not have (Linux when they use Windows).\n* Same browser UA as the user but a new IP/country (replayed session cookie).\n* A browser UA with hundreds of files in minutes.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, UserAgent column (falls back to RawEventData.UserAgent). Use the results of the scope hunt.\n* Purview: UserAgent field inside the AuditData column of the export.",
+      "instructions": "The UserAgent identifies the client software that made each request. It is the fastest way to separate a person clicking around from a tool pulling files in bulk.\n\nREFERENCE:\n\n* ODMTADemand-Transform_Zip/1.0: Microsoft's server-side zip builder. Someone selected multiple files or a folder in the SharePoint/OneDrive web UI and clicked Download. Each file logs one event. The IP on these rows is often a Microsoft datacenter, NOT the requester; find the browser event just before the burst for the real IP.\n* Mozilla/5.0 (Windows / Macintosh / iPhone / Android): web browser. Normal if it matches a device the user owns.\n* OneDrive/ or Microsoft SkyDriveSync: OneDrive sync client. Source of FileSyncDownloaded events.\n* Microsoft Office / MSOffice / Teams: Office desktop app or Teams Files tab.\n* ODMTA (other) / MSWAC / Microsoft.SharePoint: Microsoft background services (previews, indexing). Not user actions.\n* python-requests, curl, Go-http-client, PowerShell, rclone, aiohttp: script or CLI. Suspicious unless sanctioned automation.\n* Blank: API or token-based access (often Graph). Suspicious from an unfamiliar IP.\n* Old browser version, or Linux x86_64 from a hosting/VPN ISP: common with phishing kits, AiTM proxies and scrapers.\n\nRED FLAGS:\n\n* A UA the user would not have (Linux when they use Windows).\n* Same browser UA as the user but a new IP/country (replayed session cookie).\n* A browser UA with hundreds of files in minutes.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, UserAgent column (falls back to RawEventData.UserAgent). Use the results of the scope hunt.\n* Purview: UserAgent field inside the AuditData column of the export.",
+      "choices": [
+        {
+          "label": "Normal client (ODMTA zip, browser, Office, OneDrive sync)",
+          "next": "identify_originating_session",
+          "text": "Normal client (ODMTA zip, browser, Office, OneDrive sync)",
+          "nextNode": "identify_originating_session",
+          "target": "identify_originating_session",
+          "goto": "identify_originating_session"
+        },
+        {
+          "label": "Script, CLI, blank, spoofed or out-of-place UA",
+          "next": "identify_originating_session",
+          "severity": "high",
+          "text": "Script, CLI, blank, spoofed or out-of-place UA",
+          "nextNode": "identify_originating_session",
+          "target": "identify_originating_session",
+          "goto": "identify_originating_session"
+        }
+      ],
+      "branches": [
+        {
+          "label": "Normal client (ODMTA zip, browser, Office, OneDrive sync)",
+          "next": "identify_originating_session",
+          "text": "Normal client (ODMTA zip, browser, Office, OneDrive sync)",
+          "nextNode": "identify_originating_session",
+          "target": "identify_originating_session",
+          "goto": "identify_originating_session"
+        },
+        {
+          "label": "Script, CLI, blank, spoofed or out-of-place UA",
+          "next": "identify_originating_session",
+          "severity": "high",
+          "text": "Script, CLI, blank, spoofed or out-of-place UA",
+          "nextNode": "identify_originating_session",
+          "target": "identify_originating_session",
+          "goto": "identify_originating_session"
+        }
+      ]
+    },
+    "identify_originating_session": {
+      "type": "step",
+      "title": "Identify the sign-in session behind the downloads",
+      "description": "Every token issued from one sign-in carries the same Session ID. One sign-in can produce many access tokens over days without a new prompt, which is why an attacker with a stolen refresh token or cookie can download files while the Entra interactive log looks clean.\n\nFind the session that performed the downloads and determine where and how it began:\n\n* The Session ID on the download events (Purview AuditData > AppAccessContext.AADSessionId, or the Entra sign-in nearest T0).\n* The FIRST sign-in for that session: time, IP, device, OS, browser, managed/compliant, MFA method.\n* Whether the same Session ID appears from more than one IP or ISP.\n* Any risk detections on the user around T0.\n\nWHERE TO FIND IT:\n\n* Entra: entra.microsoft.com > Users > [user] > Sign-in logs. Check BOTH the Interactive and Non-interactive tabs. Set the range to 7 days before T0 through T0. Add columns: Session ID, IP address, Location, Device info, Authentication requirement, Conditional Access, Risk. Filter on the Session ID.\n* Entra: Identity Protection > Risky sign-ins and Risk detections.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: AADSignInEventsBeta or EntraIdSignInEvents (whichever your tenant has) for SessionId, IPAddress, DeviceName, IsManaged, IsCompliant, AuthenticationRequirement. CloudAppEvents > RawEventData.AppAccessContext.AADSessionId gives the Session ID on each download event.\n* Entra sign-in logs are kept 30 days (P1/P2). Export them now.",
+      "evidence": [
+        {
+          "label": "Session ID",
+          "prompt": "Session ID",
+          "text": "Session ID",
+          "name": "Session ID",
+          "placeholder": "Session ID",
+          "id": "identify_originating_session_1"
+        },
+        {
+          "label": "Session first sign-in (time UTC / IP / location)",
+          "prompt": "Session first sign-in (time UTC / IP / location)",
+          "text": "Session first sign-in (time UTC / IP / location)",
+          "name": "Session first sign-in (time UTC / IP / location)",
+          "placeholder": "Session first sign-in (time UTC / IP / location)",
+          "id": "identify_originating_session_2"
+        },
+        {
+          "label": "Device name / OS / browser / managed-compliant",
+          "prompt": "Device name / OS / browser / managed-compliant",
+          "text": "Device name / OS / browser / managed-compliant",
+          "name": "Device name / OS / browser / managed-compliant",
+          "placeholder": "Device name / OS / browser / managed-compliant",
+          "id": "identify_originating_session_3"
+        },
+        {
+          "label": "MFA / authentication requirement",
+          "prompt": "MFA / authentication requirement",
+          "text": "MFA / authentication requirement",
+          "name": "MFA / authentication requirement",
+          "placeholder": "MFA / authentication requirement",
+          "id": "identify_originating_session_4"
+        },
+        {
+          "label": "Same session on multiple IPs? (list)",
+          "prompt": "Same session on multiple IPs? (list)",
+          "text": "Same session on multiple IPs? (list)",
+          "name": "Same session on multiple IPs? (list)",
+          "placeholder": "Same session on multiple IPs? (list)",
+          "id": "identify_originating_session_5"
+        },
+        {
+          "label": "Identity Protection risk detections",
+          "prompt": "Identity Protection risk detections",
+          "text": "Identity Protection risk detections",
+          "name": "Identity Protection risk detections",
+          "placeholder": "Identity Protection risk detections",
+          "id": "identify_originating_session_6"
+        }
+      ],
+      "next": "session_assessment",
+      "kind": "step",
+      "id": "identify_originating_session",
+      "body": "Every token issued from one sign-in carries the same Session ID. One sign-in can produce many access tokens over days without a new prompt, which is why an attacker with a stolen refresh token or cookie can download files while the Entra interactive log looks clean.\n\nFind the session that performed the downloads and determine where and how it began:\n\n* The Session ID on the download events (Purview AuditData > AppAccessContext.AADSessionId, or the Entra sign-in nearest T0).\n* The FIRST sign-in for that session: time, IP, device, OS, browser, managed/compliant, MFA method.\n* Whether the same Session ID appears from more than one IP or ISP.\n* Any risk detections on the user around T0.\n\nWHERE TO FIND IT:\n\n* Entra: entra.microsoft.com > Users > [user] > Sign-in logs. Check BOTH the Interactive and Non-interactive tabs. Set the range to 7 days before T0 through T0. Add columns: Session ID, IP address, Location, Device info, Authentication requirement, Conditional Access, Risk. Filter on the Session ID.\n* Entra: Identity Protection > Risky sign-ins and Risk detections.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: AADSignInEventsBeta or EntraIdSignInEvents (whichever your tenant has) for SessionId, IPAddress, DeviceName, IsManaged, IsCompliant, AuthenticationRequirement. CloudAppEvents > RawEventData.AppAccessContext.AADSessionId gives the Session ID on each download event.\n* Entra sign-in logs are kept 30 days (P1/P2). Export them now.",
+      "content": "Every token issued from one sign-in carries the same Session ID. One sign-in can produce many access tokens over days without a new prompt, which is why an attacker with a stolen refresh token or cookie can download files while the Entra interactive log looks clean.\n\nFind the session that performed the downloads and determine where and how it began:\n\n* The Session ID on the download events (Purview AuditData > AppAccessContext.AADSessionId, or the Entra sign-in nearest T0).\n* The FIRST sign-in for that session: time, IP, device, OS, browser, managed/compliant, MFA method.\n* Whether the same Session ID appears from more than one IP or ISP.\n* Any risk detections on the user around T0.\n\nWHERE TO FIND IT:\n\n* Entra: entra.microsoft.com > Users > [user] > Sign-in logs. Check BOTH the Interactive and Non-interactive tabs. Set the range to 7 days before T0 through T0. Add columns: Session ID, IP address, Location, Device info, Authentication requirement, Conditional Access, Risk. Filter on the Session ID.\n* Entra: Identity Protection > Risky sign-ins and Risk detections.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: AADSignInEventsBeta or EntraIdSignInEvents (whichever your tenant has) for SessionId, IPAddress, DeviceName, IsManaged, IsCompliant, AuthenticationRequirement. CloudAppEvents > RawEventData.AppAccessContext.AADSessionId gives the Session ID on each download event.\n* Entra sign-in logs are kept 30 days (P1/P2). Export them now.",
+      "text": "Every token issued from one sign-in carries the same Session ID. One sign-in can produce many access tokens over days without a new prompt, which is why an attacker with a stolen refresh token or cookie can download files while the Entra interactive log looks clean.\n\nFind the session that performed the downloads and determine where and how it began:\n\n* The Session ID on the download events (Purview AuditData > AppAccessContext.AADSessionId, or the Entra sign-in nearest T0).\n* The FIRST sign-in for that session: time, IP, device, OS, browser, managed/compliant, MFA method.\n* Whether the same Session ID appears from more than one IP or ISP.\n* Any risk detections on the user around T0.\n\nWHERE TO FIND IT:\n\n* Entra: entra.microsoft.com > Users > [user] > Sign-in logs. Check BOTH the Interactive and Non-interactive tabs. Set the range to 7 days before T0 through T0. Add columns: Session ID, IP address, Location, Device info, Authentication requirement, Conditional Access, Risk. Filter on the Session ID.\n* Entra: Identity Protection > Risky sign-ins and Risk detections.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: AADSignInEventsBeta or EntraIdSignInEvents (whichever your tenant has) for SessionId, IPAddress, DeviceName, IsManaged, IsCompliant, AuthenticationRequirement. CloudAppEvents > RawEventData.AppAccessContext.AADSessionId gives the Session ID on each download event.\n* Entra sign-in logs are kept 30 days (P1/P2). Export them now.",
+      "details": "Every token issued from one sign-in carries the same Session ID. One sign-in can produce many access tokens over days without a new prompt, which is why an attacker with a stolen refresh token or cookie can download files while the Entra interactive log looks clean.\n\nFind the session that performed the downloads and determine where and how it began:\n\n* The Session ID on the download events (Purview AuditData > AppAccessContext.AADSessionId, or the Entra sign-in nearest T0).\n* The FIRST sign-in for that session: time, IP, device, OS, browser, managed/compliant, MFA method.\n* Whether the same Session ID appears from more than one IP or ISP.\n* Any risk detections on the user around T0.\n\nWHERE TO FIND IT:\n\n* Entra: entra.microsoft.com > Users > [user] > Sign-in logs. Check BOTH the Interactive and Non-interactive tabs. Set the range to 7 days before T0 through T0. Add columns: Session ID, IP address, Location, Device info, Authentication requirement, Conditional Access, Risk. Filter on the Session ID.\n* Entra: Identity Protection > Risky sign-ins and Risk detections.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: AADSignInEventsBeta or EntraIdSignInEvents (whichever your tenant has) for SessionId, IPAddress, DeviceName, IsManaged, IsCompliant, AuthenticationRequirement. CloudAppEvents > RawEventData.AppAccessContext.AADSessionId gives the Session ID on each download event.\n* Entra sign-in logs are kept 30 days (P1/P2). Export them now.",
+      "guidance": "Every token issued from one sign-in carries the same Session ID. One sign-in can produce many access tokens over days without a new prompt, which is why an attacker with a stolen refresh token or cookie can download files while the Entra interactive log looks clean.\n\nFind the session that performed the downloads and determine where and how it began:\n\n* The Session ID on the download events (Purview AuditData > AppAccessContext.AADSessionId, or the Entra sign-in nearest T0).\n* The FIRST sign-in for that session: time, IP, device, OS, browser, managed/compliant, MFA method.\n* Whether the same Session ID appears from more than one IP or ISP.\n* Any risk detections on the user around T0.\n\nWHERE TO FIND IT:\n\n* Entra: entra.microsoft.com > Users > [user] > Sign-in logs. Check BOTH the Interactive and Non-interactive tabs. Set the range to 7 days before T0 through T0. Add columns: Session ID, IP address, Location, Device info, Authentication requirement, Conditional Access, Risk. Filter on the Session ID.\n* Entra: Identity Protection > Risky sign-ins and Risk detections.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: AADSignInEventsBeta or EntraIdSignInEvents (whichever your tenant has) for SessionId, IPAddress, DeviceName, IsManaged, IsCompliant, AuthenticationRequirement. CloudAppEvents > RawEventData.AppAccessContext.AADSessionId gives the Session ID on each download event.\n* Entra sign-in logs are kept 30 days (P1/P2). Export them now.",
+      "instructions": "Every token issued from one sign-in carries the same Session ID. One sign-in can produce many access tokens over days without a new prompt, which is why an attacker with a stolen refresh token or cookie can download files while the Entra interactive log looks clean.\n\nFind the session that performed the downloads and determine where and how it began:\n\n* The Session ID on the download events (Purview AuditData > AppAccessContext.AADSessionId, or the Entra sign-in nearest T0).\n* The FIRST sign-in for that session: time, IP, device, OS, browser, managed/compliant, MFA method.\n* Whether the same Session ID appears from more than one IP or ISP.\n* Any risk detections on the user around T0.\n\nWHERE TO FIND IT:\n\n* Entra: entra.microsoft.com > Users > [user] > Sign-in logs. Check BOTH the Interactive and Non-interactive tabs. Set the range to 7 days before T0 through T0. Add columns: Session ID, IP address, Location, Device info, Authentication requirement, Conditional Access, Risk. Filter on the Session ID.\n* Entra: Identity Protection > Risky sign-ins and Risk detections.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: AADSignInEventsBeta or EntraIdSignInEvents (whichever your tenant has) for SessionId, IPAddress, DeviceName, IsManaged, IsCompliant, AuthenticationRequirement. CloudAppEvents > RawEventData.AppAccessContext.AADSessionId gives the Session ID on each download event.\n* Entra sign-in logs are kept 30 days (P1/P2). Export them now.",
+      "nextNode": "session_assessment",
+      "nextStep": "session_assessment",
+      "onComplete": "session_assessment",
+      "then": "session_assessment"
+    },
+    "session_assessment": {
+      "type": "decision",
+      "title": "What does the session show?",
+      "description": "* User's managed device, usual IP, one IP for the whole session: most likely the user. Confirm with them.\n* Session began on the user's device, then the same Session ID was used from a different IP or ISP: token or cookie theft. Investigate the user's endpoint for an infostealer or malicious browser extension.\n* Session began from an unfamiliar IP with MFA satisfied and a browser UA: possible AiTM phishing. Check device code next, then email and clicks before the sign-in.\n* Single-factor sign-in, or failed sign-ins just before: password spray or leaked credentials.\n* Unclear: check device code authentication.",
+      "options": [
+        {
+          "label": "User's device, usual IP, single IP for the session",
+          "next": "confirm_with_user",
+          "text": "User's device, usual IP, single IP for the session",
+          "nextNode": "confirm_with_user",
+          "target": "confirm_with_user",
+          "goto": "confirm_with_user"
+        },
+        {
+          "label": "Same Session ID used from a different IP/ISP (token theft)",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Same Session ID used from a different IP/ISP (token theft)",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "Session began from unfamiliar IP with MFA satisfied (possible AiTM)",
+          "next": "check_device_code",
+          "severity": "high",
+          "text": "Session began from unfamiliar IP with MFA satisfied (possible AiTM)",
+          "nextNode": "check_device_code",
+          "target": "check_device_code",
+          "goto": "check_device_code"
+        },
+        {
+          "label": "Single-factor or preceded by failed sign-ins (spray / leaked creds)",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Single-factor or preceded by failed sign-ins (spray / leaked creds)",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "Unclear",
+          "next": "check_device_code",
+          "text": "Unclear",
+          "nextNode": "check_device_code",
+          "target": "check_device_code",
+          "goto": "check_device_code"
+        }
+      ],
+      "kind": "decision",
+      "id": "session_assessment",
+      "body": "* User's managed device, usual IP, one IP for the whole session: most likely the user. Confirm with them.\n* Session began on the user's device, then the same Session ID was used from a different IP or ISP: token or cookie theft. Investigate the user's endpoint for an infostealer or malicious browser extension.\n* Session began from an unfamiliar IP with MFA satisfied and a browser UA: possible AiTM phishing. Check device code next, then email and clicks before the sign-in.\n* Single-factor sign-in, or failed sign-ins just before: password spray or leaked credentials.\n* Unclear: check device code authentication.",
+      "content": "* User's managed device, usual IP, one IP for the whole session: most likely the user. Confirm with them.\n* Session began on the user's device, then the same Session ID was used from a different IP or ISP: token or cookie theft. Investigate the user's endpoint for an infostealer or malicious browser extension.\n* Session began from an unfamiliar IP with MFA satisfied and a browser UA: possible AiTM phishing. Check device code next, then email and clicks before the sign-in.\n* Single-factor sign-in, or failed sign-ins just before: password spray or leaked credentials.\n* Unclear: check device code authentication.",
+      "text": "* User's managed device, usual IP, one IP for the whole session: most likely the user. Confirm with them.\n* Session began on the user's device, then the same Session ID was used from a different IP or ISP: token or cookie theft. Investigate the user's endpoint for an infostealer or malicious browser extension.\n* Session began from an unfamiliar IP with MFA satisfied and a browser UA: possible AiTM phishing. Check device code next, then email and clicks before the sign-in.\n* Single-factor sign-in, or failed sign-ins just before: password spray or leaked credentials.\n* Unclear: check device code authentication.",
+      "details": "* User's managed device, usual IP, one IP for the whole session: most likely the user. Confirm with them.\n* Session began on the user's device, then the same Session ID was used from a different IP or ISP: token or cookie theft. Investigate the user's endpoint for an infostealer or malicious browser extension.\n* Session began from an unfamiliar IP with MFA satisfied and a browser UA: possible AiTM phishing. Check device code next, then email and clicks before the sign-in.\n* Single-factor sign-in, or failed sign-ins just before: password spray or leaked credentials.\n* Unclear: check device code authentication.",
+      "guidance": "* User's managed device, usual IP, one IP for the whole session: most likely the user. Confirm with them.\n* Session began on the user's device, then the same Session ID was used from a different IP or ISP: token or cookie theft. Investigate the user's endpoint for an infostealer or malicious browser extension.\n* Session began from an unfamiliar IP with MFA satisfied and a browser UA: possible AiTM phishing. Check device code next, then email and clicks before the sign-in.\n* Single-factor sign-in, or failed sign-ins just before: password spray or leaked credentials.\n* Unclear: check device code authentication.",
+      "instructions": "* User's managed device, usual IP, one IP for the whole session: most likely the user. Confirm with them.\n* Session began on the user's device, then the same Session ID was used from a different IP or ISP: token or cookie theft. Investigate the user's endpoint for an infostealer or malicious browser extension.\n* Session began from an unfamiliar IP with MFA satisfied and a browser UA: possible AiTM phishing. Check device code next, then email and clicks before the sign-in.\n* Single-factor sign-in, or failed sign-ins just before: password spray or leaked credentials.\n* Unclear: check device code authentication.",
+      "evidence": [],
+      "choices": [
+        {
+          "label": "User's device, usual IP, single IP for the session",
+          "next": "confirm_with_user",
+          "text": "User's device, usual IP, single IP for the session",
+          "nextNode": "confirm_with_user",
+          "target": "confirm_with_user",
+          "goto": "confirm_with_user"
+        },
+        {
+          "label": "Same Session ID used from a different IP/ISP (token theft)",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Same Session ID used from a different IP/ISP (token theft)",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "Session began from unfamiliar IP with MFA satisfied (possible AiTM)",
+          "next": "check_device_code",
+          "severity": "high",
+          "text": "Session began from unfamiliar IP with MFA satisfied (possible AiTM)",
+          "nextNode": "check_device_code",
+          "target": "check_device_code",
+          "goto": "check_device_code"
+        },
+        {
+          "label": "Single-factor or preceded by failed sign-ins (spray / leaked creds)",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Single-factor or preceded by failed sign-ins (spray / leaked creds)",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "Unclear",
+          "next": "check_device_code",
+          "text": "Unclear",
+          "nextNode": "check_device_code",
+          "target": "check_device_code",
+          "goto": "check_device_code"
+        }
+      ],
+      "branches": [
+        {
+          "label": "User's device, usual IP, single IP for the session",
+          "next": "confirm_with_user",
+          "text": "User's device, usual IP, single IP for the session",
+          "nextNode": "confirm_with_user",
+          "target": "confirm_with_user",
+          "goto": "confirm_with_user"
+        },
+        {
+          "label": "Same Session ID used from a different IP/ISP (token theft)",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Same Session ID used from a different IP/ISP (token theft)",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "Session began from unfamiliar IP with MFA satisfied (possible AiTM)",
+          "next": "check_device_code",
+          "severity": "high",
+          "text": "Session began from unfamiliar IP with MFA satisfied (possible AiTM)",
+          "nextNode": "check_device_code",
+          "target": "check_device_code",
+          "goto": "check_device_code"
+        },
+        {
+          "label": "Single-factor or preceded by failed sign-ins (spray / leaked creds)",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Single-factor or preceded by failed sign-ins (spray / leaked creds)",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "Unclear",
+          "next": "check_device_code",
+          "text": "Unclear",
+          "nextNode": "check_device_code",
+          "target": "check_device_code",
+          "goto": "check_device_code"
+        }
+      ]
+    },
+    "check_device_code": {
+      "type": "step",
+      "title": "Check for device code phishing",
+      "description": "In device code phishing the attacker sends the user a code and a link to microsoft.com/devicelogin. The user signs in from THEIR OWN device and IP, completes MFA, and the token is issued to the ATTACKER's device. The sign-in therefore looks legitimate, but the session is later used from a different IP.\n\nRecord:\n\n* Any sign-ins with Authentication protocol = Device code for the user in the 7 days before T0.\n* The Application on each hit. Microsoft Authentication Broker, Microsoft Office, Azure CLI and Azure PowerShell are common in these attacks.\n* IP, location and Session ID, and whether that Session ID matches the download session.\n* The lure: email, Teams chat or calendar invite with a devicelogin link or a code, shortly before the sign-in.\n\nWHERE TO FIND IT:\n\n* Entra: Monitoring & health > Sign-in logs > Add filters > Authentication protocol = Device code (or Original transfer method = Device code flow). Check Interactive and Non-interactive tabs.\n* Defender: Explorer / Email entity page for messages to the user containing devicelogin or oauth2/deviceauth links; check Teams messages and calendar.\n* Entra Identity Protection: anomalous token or unfamiliar sign-in properties detections around the session start.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: EmailUrlInfo joined to EmailEvents (devicelogin / oauth2/deviceauth links sent to the user), UrlClickEvents (the user clicking them). In the sign-in tables, check the Schema tab for a protocol column; if present, filter on deviceCode.",
+      "evidence": [
+        {
+          "label": "Device code sign-ins found? (time / app / IP)",
+          "prompt": "Device code sign-ins found? (time / app / IP)",
+          "text": "Device code sign-ins found? (time / app / IP)",
+          "name": "Device code sign-ins found? (time / app / IP)",
+          "placeholder": "Device code sign-ins found? (time / app / IP)",
+          "id": "check_device_code_1"
+        },
+        {
+          "label": "Session ID match to download session? (Y/N)",
+          "prompt": "Session ID match to download session? (Y/N)",
+          "text": "Session ID match to download session? (Y/N)",
+          "name": "Session ID match to download session? (Y/N)",
+          "placeholder": "Session ID match to download session? (Y/N)",
+          "id": "check_device_code_2"
+        },
+        {
+          "label": "Lure found (sender / subject / channel / time)",
+          "prompt": "Lure found (sender / subject / channel / time)",
+          "text": "Lure found (sender / subject / channel / time)",
+          "name": "Lure found (sender / subject / channel / time)",
+          "placeholder": "Lure found (sender / subject / channel / time)",
+          "id": "check_device_code_3"
+        }
+      ],
+      "next": "device_code_found",
+      "kind": "step",
+      "id": "check_device_code",
+      "body": "In device code phishing the attacker sends the user a code and a link to microsoft.com/devicelogin. The user signs in from THEIR OWN device and IP, completes MFA, and the token is issued to the ATTACKER's device. The sign-in therefore looks legitimate, but the session is later used from a different IP.\n\nRecord:\n\n* Any sign-ins with Authentication protocol = Device code for the user in the 7 days before T0.\n* The Application on each hit. Microsoft Authentication Broker, Microsoft Office, Azure CLI and Azure PowerShell are common in these attacks.\n* IP, location and Session ID, and whether that Session ID matches the download session.\n* The lure: email, Teams chat or calendar invite with a devicelogin link or a code, shortly before the sign-in.\n\nWHERE TO FIND IT:\n\n* Entra: Monitoring & health > Sign-in logs > Add filters > Authentication protocol = Device code (or Original transfer method = Device code flow). Check Interactive and Non-interactive tabs.\n* Defender: Explorer / Email entity page for messages to the user containing devicelogin or oauth2/deviceauth links; check Teams messages and calendar.\n* Entra Identity Protection: anomalous token or unfamiliar sign-in properties detections around the session start.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: EmailUrlInfo joined to EmailEvents (devicelogin / oauth2/deviceauth links sent to the user), UrlClickEvents (the user clicking them). In the sign-in tables, check the Schema tab for a protocol column; if present, filter on deviceCode.",
+      "content": "In device code phishing the attacker sends the user a code and a link to microsoft.com/devicelogin. The user signs in from THEIR OWN device and IP, completes MFA, and the token is issued to the ATTACKER's device. The sign-in therefore looks legitimate, but the session is later used from a different IP.\n\nRecord:\n\n* Any sign-ins with Authentication protocol = Device code for the user in the 7 days before T0.\n* The Application on each hit. Microsoft Authentication Broker, Microsoft Office, Azure CLI and Azure PowerShell are common in these attacks.\n* IP, location and Session ID, and whether that Session ID matches the download session.\n* The lure: email, Teams chat or calendar invite with a devicelogin link or a code, shortly before the sign-in.\n\nWHERE TO FIND IT:\n\n* Entra: Monitoring & health > Sign-in logs > Add filters > Authentication protocol = Device code (or Original transfer method = Device code flow). Check Interactive and Non-interactive tabs.\n* Defender: Explorer / Email entity page for messages to the user containing devicelogin or oauth2/deviceauth links; check Teams messages and calendar.\n* Entra Identity Protection: anomalous token or unfamiliar sign-in properties detections around the session start.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: EmailUrlInfo joined to EmailEvents (devicelogin / oauth2/deviceauth links sent to the user), UrlClickEvents (the user clicking them). In the sign-in tables, check the Schema tab for a protocol column; if present, filter on deviceCode.",
+      "text": "In device code phishing the attacker sends the user a code and a link to microsoft.com/devicelogin. The user signs in from THEIR OWN device and IP, completes MFA, and the token is issued to the ATTACKER's device. The sign-in therefore looks legitimate, but the session is later used from a different IP.\n\nRecord:\n\n* Any sign-ins with Authentication protocol = Device code for the user in the 7 days before T0.\n* The Application on each hit. Microsoft Authentication Broker, Microsoft Office, Azure CLI and Azure PowerShell are common in these attacks.\n* IP, location and Session ID, and whether that Session ID matches the download session.\n* The lure: email, Teams chat or calendar invite with a devicelogin link or a code, shortly before the sign-in.\n\nWHERE TO FIND IT:\n\n* Entra: Monitoring & health > Sign-in logs > Add filters > Authentication protocol = Device code (or Original transfer method = Device code flow). Check Interactive and Non-interactive tabs.\n* Defender: Explorer / Email entity page for messages to the user containing devicelogin or oauth2/deviceauth links; check Teams messages and calendar.\n* Entra Identity Protection: anomalous token or unfamiliar sign-in properties detections around the session start.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: EmailUrlInfo joined to EmailEvents (devicelogin / oauth2/deviceauth links sent to the user), UrlClickEvents (the user clicking them). In the sign-in tables, check the Schema tab for a protocol column; if present, filter on deviceCode.",
+      "details": "In device code phishing the attacker sends the user a code and a link to microsoft.com/devicelogin. The user signs in from THEIR OWN device and IP, completes MFA, and the token is issued to the ATTACKER's device. The sign-in therefore looks legitimate, but the session is later used from a different IP.\n\nRecord:\n\n* Any sign-ins with Authentication protocol = Device code for the user in the 7 days before T0.\n* The Application on each hit. Microsoft Authentication Broker, Microsoft Office, Azure CLI and Azure PowerShell are common in these attacks.\n* IP, location and Session ID, and whether that Session ID matches the download session.\n* The lure: email, Teams chat or calendar invite with a devicelogin link or a code, shortly before the sign-in.\n\nWHERE TO FIND IT:\n\n* Entra: Monitoring & health > Sign-in logs > Add filters > Authentication protocol = Device code (or Original transfer method = Device code flow). Check Interactive and Non-interactive tabs.\n* Defender: Explorer / Email entity page for messages to the user containing devicelogin or oauth2/deviceauth links; check Teams messages and calendar.\n* Entra Identity Protection: anomalous token or unfamiliar sign-in properties detections around the session start.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: EmailUrlInfo joined to EmailEvents (devicelogin / oauth2/deviceauth links sent to the user), UrlClickEvents (the user clicking them). In the sign-in tables, check the Schema tab for a protocol column; if present, filter on deviceCode.",
+      "guidance": "In device code phishing the attacker sends the user a code and a link to microsoft.com/devicelogin. The user signs in from THEIR OWN device and IP, completes MFA, and the token is issued to the ATTACKER's device. The sign-in therefore looks legitimate, but the session is later used from a different IP.\n\nRecord:\n\n* Any sign-ins with Authentication protocol = Device code for the user in the 7 days before T0.\n* The Application on each hit. Microsoft Authentication Broker, Microsoft Office, Azure CLI and Azure PowerShell are common in these attacks.\n* IP, location and Session ID, and whether that Session ID matches the download session.\n* The lure: email, Teams chat or calendar invite with a devicelogin link or a code, shortly before the sign-in.\n\nWHERE TO FIND IT:\n\n* Entra: Monitoring & health > Sign-in logs > Add filters > Authentication protocol = Device code (or Original transfer method = Device code flow). Check Interactive and Non-interactive tabs.\n* Defender: Explorer / Email entity page for messages to the user containing devicelogin or oauth2/deviceauth links; check Teams messages and calendar.\n* Entra Identity Protection: anomalous token or unfamiliar sign-in properties detections around the session start.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: EmailUrlInfo joined to EmailEvents (devicelogin / oauth2/deviceauth links sent to the user), UrlClickEvents (the user clicking them). In the sign-in tables, check the Schema tab for a protocol column; if present, filter on deviceCode.",
+      "instructions": "In device code phishing the attacker sends the user a code and a link to microsoft.com/devicelogin. The user signs in from THEIR OWN device and IP, completes MFA, and the token is issued to the ATTACKER's device. The sign-in therefore looks legitimate, but the session is later used from a different IP.\n\nRecord:\n\n* Any sign-ins with Authentication protocol = Device code for the user in the 7 days before T0.\n* The Application on each hit. Microsoft Authentication Broker, Microsoft Office, Azure CLI and Azure PowerShell are common in these attacks.\n* IP, location and Session ID, and whether that Session ID matches the download session.\n* The lure: email, Teams chat or calendar invite with a devicelogin link or a code, shortly before the sign-in.\n\nWHERE TO FIND IT:\n\n* Entra: Monitoring & health > Sign-in logs > Add filters > Authentication protocol = Device code (or Original transfer method = Device code flow). Check Interactive and Non-interactive tabs.\n* Defender: Explorer / Email entity page for messages to the user containing devicelogin or oauth2/deviceauth links; check Teams messages and calendar.\n* Entra Identity Protection: anomalous token or unfamiliar sign-in properties detections around the session start.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Tables: EmailUrlInfo joined to EmailEvents (devicelogin / oauth2/deviceauth links sent to the user), UrlClickEvents (the user clicking them). In the sign-in tables, check the Schema tab for a protocol column; if present, filter on deviceCode.",
+      "nextNode": "device_code_found",
+      "nextStep": "device_code_found",
+      "onComplete": "device_code_found",
+      "then": "device_code_found"
+    },
+    "device_code_found": {
+      "type": "decision",
+      "title": "Was device code authentication used for the session?",
+      "description": "* Yes: a device code sign-in is tied to the download session. Treat as compromise.\n* No: confirm the activity with the user.",
+      "options": [
+        {
+          "label": "Yes - device code sign-in tied to the session",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Yes - device code sign-in tied to the session",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "No",
+          "next": "confirm_with_user",
+          "text": "No",
+          "nextNode": "confirm_with_user",
+          "target": "confirm_with_user",
+          "goto": "confirm_with_user"
+        }
+      ],
+      "kind": "decision",
+      "id": "device_code_found",
+      "body": "* Yes: a device code sign-in is tied to the download session. Treat as compromise.\n* No: confirm the activity with the user.",
+      "content": "* Yes: a device code sign-in is tied to the download session. Treat as compromise.\n* No: confirm the activity with the user.",
+      "text": "* Yes: a device code sign-in is tied to the download session. Treat as compromise.\n* No: confirm the activity with the user.",
+      "details": "* Yes: a device code sign-in is tied to the download session. Treat as compromise.\n* No: confirm the activity with the user.",
+      "guidance": "* Yes: a device code sign-in is tied to the download session. Treat as compromise.\n* No: confirm the activity with the user.",
+      "instructions": "* Yes: a device code sign-in is tied to the download session. Treat as compromise.\n* No: confirm the activity with the user.",
+      "evidence": [],
+      "choices": [
+        {
+          "label": "Yes - device code sign-in tied to the session",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Yes - device code sign-in tied to the session",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "No",
+          "next": "confirm_with_user",
+          "text": "No",
+          "nextNode": "confirm_with_user",
+          "target": "confirm_with_user",
+          "goto": "confirm_with_user"
+        }
+      ],
+      "branches": [
+        {
+          "label": "Yes - device code sign-in tied to the session",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "Yes - device code sign-in tied to the session",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        },
+        {
+          "label": "No",
+          "next": "confirm_with_user",
+          "text": "No",
+          "nextNode": "confirm_with_user",
+          "target": "confirm_with_user",
+          "goto": "confirm_with_user"
+        }
+      ]
+    },
+    "confirm_with_user": {
+      "type": "step",
+      "title": "Confirm with the user or their manager",
+      "description": "The fastest confirmation. You now have the folder names, device, IP and time to ask about specifically.\n\n* Contact the user OUT OF BAND (phone or Teams call, not email if compromise is possible), or their manager.\n* Ask whether they downloaded the specific folder(s) at the recorded time from the recorded device/location, and why.\n* Ask about unexpected MFA prompts, codes they were asked to enter, or login pages they used recently.",
+      "evidence": [
+        {
+          "label": "Who was contacted / method / time",
+          "prompt": "Who was contacted / method / time",
+          "text": "Who was contacted / method / time",
+          "name": "Who was contacted / method / time",
+          "placeholder": "Who was contacted / method / time",
+          "id": "confirm_with_user_1"
+        },
+        {
+          "label": "User response and business justification",
+          "prompt": "User response and business justification",
+          "text": "User response and business justification",
+          "name": "User response and business justification",
+          "placeholder": "User response and business justification",
+          "id": "confirm_with_user_2"
+        },
+        {
+          "label": "Unexpected MFA prompts or codes? (Y/N)",
+          "prompt": "Unexpected MFA prompts or codes? (Y/N)",
+          "text": "Unexpected MFA prompts or codes? (Y/N)",
+          "name": "Unexpected MFA prompts or codes? (Y/N)",
+          "placeholder": "Unexpected MFA prompts or codes? (Y/N)",
+          "id": "confirm_with_user_3"
+        }
+      ],
+      "next": "user_confirms",
+      "kind": "step",
+      "id": "confirm_with_user",
+      "body": "The fastest confirmation. You now have the folder names, device, IP and time to ask about specifically.\n\n* Contact the user OUT OF BAND (phone or Teams call, not email if compromise is possible), or their manager.\n* Ask whether they downloaded the specific folder(s) at the recorded time from the recorded device/location, and why.\n* Ask about unexpected MFA prompts, codes they were asked to enter, or login pages they used recently.",
+      "content": "The fastest confirmation. You now have the folder names, device, IP and time to ask about specifically.\n\n* Contact the user OUT OF BAND (phone or Teams call, not email if compromise is possible), or their manager.\n* Ask whether they downloaded the specific folder(s) at the recorded time from the recorded device/location, and why.\n* Ask about unexpected MFA prompts, codes they were asked to enter, or login pages they used recently.",
+      "text": "The fastest confirmation. You now have the folder names, device, IP and time to ask about specifically.\n\n* Contact the user OUT OF BAND (phone or Teams call, not email if compromise is possible), or their manager.\n* Ask whether they downloaded the specific folder(s) at the recorded time from the recorded device/location, and why.\n* Ask about unexpected MFA prompts, codes they were asked to enter, or login pages they used recently.",
+      "details": "The fastest confirmation. You now have the folder names, device, IP and time to ask about specifically.\n\n* Contact the user OUT OF BAND (phone or Teams call, not email if compromise is possible), or their manager.\n* Ask whether they downloaded the specific folder(s) at the recorded time from the recorded device/location, and why.\n* Ask about unexpected MFA prompts, codes they were asked to enter, or login pages they used recently.",
+      "guidance": "The fastest confirmation. You now have the folder names, device, IP and time to ask about specifically.\n\n* Contact the user OUT OF BAND (phone or Teams call, not email if compromise is possible), or their manager.\n* Ask whether they downloaded the specific folder(s) at the recorded time from the recorded device/location, and why.\n* Ask about unexpected MFA prompts, codes they were asked to enter, or login pages they used recently.",
+      "instructions": "The fastest confirmation. You now have the folder names, device, IP and time to ask about specifically.\n\n* Contact the user OUT OF BAND (phone or Teams call, not email if compromise is possible), or their manager.\n* Ask whether they downloaded the specific folder(s) at the recorded time from the recorded device/location, and why.\n* Ask about unexpected MFA prompts, codes they were asked to enter, or login pages they used recently.",
+      "nextNode": "user_confirms",
+      "nextStep": "user_confirms",
+      "onComplete": "user_confirms",
+      "then": "user_confirms"
+    },
+    "user_confirms": {
+      "type": "decision",
+      "title": "Did the user confirm the activity was theirs and business-justified?",
+      "description": "* Yes, and the device and IP match what they described: close as benign.\n* No, they deny it, or they cannot be reached and the evidence is suspicious: treat as compromise.",
+      "options": [
+        {
+          "label": "Yes - confirmed legitimate",
+          "next": "close_benign",
+          "text": "Yes - confirmed legitimate",
+          "nextNode": "close_benign",
+          "target": "close_benign",
+          "goto": "close_benign"
+        },
+        {
+          "label": "No / denies / unreachable with suspicious evidence",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "No / denies / unreachable with suspicious evidence",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        }
+      ],
+      "kind": "decision",
+      "id": "user_confirms",
+      "body": "* Yes, and the device and IP match what they described: close as benign.\n* No, they deny it, or they cannot be reached and the evidence is suspicious: treat as compromise.",
+      "content": "* Yes, and the device and IP match what they described: close as benign.\n* No, they deny it, or they cannot be reached and the evidence is suspicious: treat as compromise.",
+      "text": "* Yes, and the device and IP match what they described: close as benign.\n* No, they deny it, or they cannot be reached and the evidence is suspicious: treat as compromise.",
+      "details": "* Yes, and the device and IP match what they described: close as benign.\n* No, they deny it, or they cannot be reached and the evidence is suspicious: treat as compromise.",
+      "guidance": "* Yes, and the device and IP match what they described: close as benign.\n* No, they deny it, or they cannot be reached and the evidence is suspicious: treat as compromise.",
+      "instructions": "* Yes, and the device and IP match what they described: close as benign.\n* No, they deny it, or they cannot be reached and the evidence is suspicious: treat as compromise.",
+      "evidence": [],
+      "choices": [
+        {
+          "label": "Yes - confirmed legitimate",
+          "next": "close_benign",
+          "text": "Yes - confirmed legitimate",
+          "nextNode": "close_benign",
+          "target": "close_benign",
+          "goto": "close_benign"
+        },
+        {
+          "label": "No / denies / unreachable with suspicious evidence",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "No / denies / unreachable with suspicious evidence",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        }
+      ],
+      "branches": [
+        {
+          "label": "Yes - confirmed legitimate",
+          "next": "close_benign",
+          "text": "Yes - confirmed legitimate",
+          "nextNode": "close_benign",
+          "target": "close_benign",
+          "goto": "close_benign"
+        },
+        {
+          "label": "No / denies / unreachable with suspicious evidence",
+          "next": "compromise_confirmed",
+          "severity": "high",
+          "text": "No / denies / unreachable with suspicious evidence",
+          "nextNode": "compromise_confirmed",
+          "target": "compromise_confirmed",
+          "goto": "compromise_confirmed"
+        }
+      ]
+    },
+    "compromise_confirmed": {
+      "type": "step",
+      "title": "Contain the account",
+      "description": "Treat the account as compromised. Order matters: a password reset alone does NOT invalidate refresh tokens that were already issued.\n\n* Revoke sessions.\n* Reset the password.\n* Review authentication methods and remove any MFA method the user did not register.\n* Export evidence now: hunt CSV, Purview audit export, Entra sign-in logs (30-day retention).\n* Notify the client contact per the engagement's escalation path.\n\nWHERE TO FIND IT:\n\n* Entra: Users > [user] > Revoke sessions; Reset password; Authentication methods.\n* Defender: Assets > Identities > [user] > the actions menu, where available (Confirm user compromised / Disable user, depending on licensing).",
+      "evidence": [
+        {
+          "label": "Sessions revoked (time UTC / by whom)",
+          "prompt": "Sessions revoked (time UTC / by whom)",
+          "text": "Sessions revoked (time UTC / by whom)",
+          "name": "Sessions revoked (time UTC / by whom)",
+          "placeholder": "Sessions revoked (time UTC / by whom)",
+          "id": "compromise_confirmed_1"
+        },
+        {
+          "label": "Password reset (time UTC)",
+          "prompt": "Password reset (time UTC)",
+          "text": "Password reset (time UTC)",
+          "name": "Password reset (time UTC)",
+          "placeholder": "Password reset (time UTC)",
+          "id": "compromise_confirmed_2"
+        },
+        {
+          "label": "MFA methods removed",
+          "prompt": "MFA methods removed",
+          "text": "MFA methods removed",
+          "name": "MFA methods removed",
+          "placeholder": "MFA methods removed",
+          "id": "compromise_confirmed_3"
+        },
+        {
+          "label": "Evidence exported (files / location)",
+          "prompt": "Evidence exported (files / location)",
+          "text": "Evidence exported (files / location)",
+          "name": "Evidence exported (files / location)",
+          "placeholder": "Evidence exported (files / location)",
+          "id": "compromise_confirmed_4"
+        },
+        {
+          "label": "Client notified (who / time)",
+          "prompt": "Client notified (who / time)",
+          "text": "Client notified (who / time)",
+          "name": "Client notified (who / time)",
+          "placeholder": "Client notified (who / time)",
+          "id": "compromise_confirmed_5"
+        }
+      ],
+      "next": "check_persistence",
+      "severity": "high",
+      "kind": "step",
+      "id": "compromise_confirmed",
+      "body": "Treat the account as compromised. Order matters: a password reset alone does NOT invalidate refresh tokens that were already issued.\n\n* Revoke sessions.\n* Reset the password.\n* Review authentication methods and remove any MFA method the user did not register.\n* Export evidence now: hunt CSV, Purview audit export, Entra sign-in logs (30-day retention).\n* Notify the client contact per the engagement's escalation path.\n\nWHERE TO FIND IT:\n\n* Entra: Users > [user] > Revoke sessions; Reset password; Authentication methods.\n* Defender: Assets > Identities > [user] > the actions menu, where available (Confirm user compromised / Disable user, depending on licensing).",
+      "content": "Treat the account as compromised. Order matters: a password reset alone does NOT invalidate refresh tokens that were already issued.\n\n* Revoke sessions.\n* Reset the password.\n* Review authentication methods and remove any MFA method the user did not register.\n* Export evidence now: hunt CSV, Purview audit export, Entra sign-in logs (30-day retention).\n* Notify the client contact per the engagement's escalation path.\n\nWHERE TO FIND IT:\n\n* Entra: Users > [user] > Revoke sessions; Reset password; Authentication methods.\n* Defender: Assets > Identities > [user] > the actions menu, where available (Confirm user compromised / Disable user, depending on licensing).",
+      "text": "Treat the account as compromised. Order matters: a password reset alone does NOT invalidate refresh tokens that were already issued.\n\n* Revoke sessions.\n* Reset the password.\n* Review authentication methods and remove any MFA method the user did not register.\n* Export evidence now: hunt CSV, Purview audit export, Entra sign-in logs (30-day retention).\n* Notify the client contact per the engagement's escalation path.\n\nWHERE TO FIND IT:\n\n* Entra: Users > [user] > Revoke sessions; Reset password; Authentication methods.\n* Defender: Assets > Identities > [user] > the actions menu, where available (Confirm user compromised / Disable user, depending on licensing).",
+      "details": "Treat the account as compromised. Order matters: a password reset alone does NOT invalidate refresh tokens that were already issued.\n\n* Revoke sessions.\n* Reset the password.\n* Review authentication methods and remove any MFA method the user did not register.\n* Export evidence now: hunt CSV, Purview audit export, Entra sign-in logs (30-day retention).\n* Notify the client contact per the engagement's escalation path.\n\nWHERE TO FIND IT:\n\n* Entra: Users > [user] > Revoke sessions; Reset password; Authentication methods.\n* Defender: Assets > Identities > [user] > the actions menu, where available (Confirm user compromised / Disable user, depending on licensing).",
+      "guidance": "Treat the account as compromised. Order matters: a password reset alone does NOT invalidate refresh tokens that were already issued.\n\n* Revoke sessions.\n* Reset the password.\n* Review authentication methods and remove any MFA method the user did not register.\n* Export evidence now: hunt CSV, Purview audit export, Entra sign-in logs (30-day retention).\n* Notify the client contact per the engagement's escalation path.\n\nWHERE TO FIND IT:\n\n* Entra: Users > [user] > Revoke sessions; Reset password; Authentication methods.\n* Defender: Assets > Identities > [user] > the actions menu, where available (Confirm user compromised / Disable user, depending on licensing).",
+      "instructions": "Treat the account as compromised. Order matters: a password reset alone does NOT invalidate refresh tokens that were already issued.\n\n* Revoke sessions.\n* Reset the password.\n* Review authentication methods and remove any MFA method the user did not register.\n* Export evidence now: hunt CSV, Purview audit export, Entra sign-in logs (30-day retention).\n* Notify the client contact per the engagement's escalation path.\n\nWHERE TO FIND IT:\n\n* Entra: Users > [user] > Revoke sessions; Reset password; Authentication methods.\n* Defender: Assets > Identities > [user] > the actions menu, where available (Confirm user compromised / Disable user, depending on licensing).",
+      "nextNode": "check_persistence",
+      "nextStep": "check_persistence",
+      "onComplete": "check_persistence",
+      "then": "check_persistence"
+    },
+    "check_persistence": {
+      "type": "step",
+      "title": "Check for persistence and further exposure",
+      "description": "Attackers commonly set up ways to keep access or keep receiving data after a password reset.\n\nLook from 2 days before T0 to now for:\n\n* Inbox rules that forward, move or delete mail (New-InboxRule, Set-InboxRule, UpdateInboxRules).\n* Mailbox forwarding (Set-Mailbox).\n* OAuth app consents (Consent to application).\n* New MFA / security info (User registered security info, Update user).\n* Anonymous or external sharing links (AnonymousLinkCreated, SharingSet).\n\nWHERE TO FIND IT:\n\n* Purview: Audit > New search, user = the UPN, activities blank, range T0 minus 2 days to now. Filter the export on the operations above.\n* Entra: Enterprise applications > filter by user consent; Users > [user] > Authentication methods.\n* Exchange admin center: Mailboxes > [user] > Mail flow / forwarding; Outlook rules.\n* SharePoint admin center or the site's Manage access for sharing links created during the incident.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, filtering ActionType on the operations listed above for the user.",
+      "evidence": [
+        {
+          "label": "Inbox rules / forwarding found and removed",
+          "prompt": "Inbox rules / forwarding found and removed",
+          "text": "Inbox rules / forwarding found and removed",
+          "name": "Inbox rules / forwarding found and removed",
+          "placeholder": "Inbox rules / forwarding found and removed",
+          "id": "check_persistence_1"
+        },
+        {
+          "label": "OAuth consents found and removed",
+          "prompt": "OAuth consents found and removed",
+          "text": "OAuth consents found and removed",
+          "name": "OAuth consents found and removed",
+          "placeholder": "OAuth consents found and removed",
+          "id": "check_persistence_2"
+        },
+        {
+          "label": "MFA / security info changes",
+          "prompt": "MFA / security info changes",
+          "text": "MFA / security info changes",
+          "name": "MFA / security info changes",
+          "placeholder": "MFA / security info changes",
+          "id": "check_persistence_3"
+        },
+        {
+          "label": "Sharing links found and removed",
+          "prompt": "Sharing links found and removed",
+          "text": "Sharing links found and removed",
+          "name": "Sharing links found and removed",
+          "placeholder": "Sharing links found and removed",
+          "id": "check_persistence_4"
+        }
+      ],
+      "next": "scope_exposure",
+      "kind": "step",
+      "id": "check_persistence",
+      "body": "Attackers commonly set up ways to keep access or keep receiving data after a password reset.\n\nLook from 2 days before T0 to now for:\n\n* Inbox rules that forward, move or delete mail (New-InboxRule, Set-InboxRule, UpdateInboxRules).\n* Mailbox forwarding (Set-Mailbox).\n* OAuth app consents (Consent to application).\n* New MFA / security info (User registered security info, Update user).\n* Anonymous or external sharing links (AnonymousLinkCreated, SharingSet).\n\nWHERE TO FIND IT:\n\n* Purview: Audit > New search, user = the UPN, activities blank, range T0 minus 2 days to now. Filter the export on the operations above.\n* Entra: Enterprise applications > filter by user consent; Users > [user] > Authentication methods.\n* Exchange admin center: Mailboxes > [user] > Mail flow / forwarding; Outlook rules.\n* SharePoint admin center or the site's Manage access for sharing links created during the incident.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, filtering ActionType on the operations listed above for the user.",
+      "content": "Attackers commonly set up ways to keep access or keep receiving data after a password reset.\n\nLook from 2 days before T0 to now for:\n\n* Inbox rules that forward, move or delete mail (New-InboxRule, Set-InboxRule, UpdateInboxRules).\n* Mailbox forwarding (Set-Mailbox).\n* OAuth app consents (Consent to application).\n* New MFA / security info (User registered security info, Update user).\n* Anonymous or external sharing links (AnonymousLinkCreated, SharingSet).\n\nWHERE TO FIND IT:\n\n* Purview: Audit > New search, user = the UPN, activities blank, range T0 minus 2 days to now. Filter the export on the operations above.\n* Entra: Enterprise applications > filter by user consent; Users > [user] > Authentication methods.\n* Exchange admin center: Mailboxes > [user] > Mail flow / forwarding; Outlook rules.\n* SharePoint admin center or the site's Manage access for sharing links created during the incident.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, filtering ActionType on the operations listed above for the user.",
+      "text": "Attackers commonly set up ways to keep access or keep receiving data after a password reset.\n\nLook from 2 days before T0 to now for:\n\n* Inbox rules that forward, move or delete mail (New-InboxRule, Set-InboxRule, UpdateInboxRules).\n* Mailbox forwarding (Set-Mailbox).\n* OAuth app consents (Consent to application).\n* New MFA / security info (User registered security info, Update user).\n* Anonymous or external sharing links (AnonymousLinkCreated, SharingSet).\n\nWHERE TO FIND IT:\n\n* Purview: Audit > New search, user = the UPN, activities blank, range T0 minus 2 days to now. Filter the export on the operations above.\n* Entra: Enterprise applications > filter by user consent; Users > [user] > Authentication methods.\n* Exchange admin center: Mailboxes > [user] > Mail flow / forwarding; Outlook rules.\n* SharePoint admin center or the site's Manage access for sharing links created during the incident.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, filtering ActionType on the operations listed above for the user.",
+      "details": "Attackers commonly set up ways to keep access or keep receiving data after a password reset.\n\nLook from 2 days before T0 to now for:\n\n* Inbox rules that forward, move or delete mail (New-InboxRule, Set-InboxRule, UpdateInboxRules).\n* Mailbox forwarding (Set-Mailbox).\n* OAuth app consents (Consent to application).\n* New MFA / security info (User registered security info, Update user).\n* Anonymous or external sharing links (AnonymousLinkCreated, SharingSet).\n\nWHERE TO FIND IT:\n\n* Purview: Audit > New search, user = the UPN, activities blank, range T0 minus 2 days to now. Filter the export on the operations above.\n* Entra: Enterprise applications > filter by user consent; Users > [user] > Authentication methods.\n* Exchange admin center: Mailboxes > [user] > Mail flow / forwarding; Outlook rules.\n* SharePoint admin center or the site's Manage access for sharing links created during the incident.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, filtering ActionType on the operations listed above for the user.",
+      "guidance": "Attackers commonly set up ways to keep access or keep receiving data after a password reset.\n\nLook from 2 days before T0 to now for:\n\n* Inbox rules that forward, move or delete mail (New-InboxRule, Set-InboxRule, UpdateInboxRules).\n* Mailbox forwarding (Set-Mailbox).\n* OAuth app consents (Consent to application).\n* New MFA / security info (User registered security info, Update user).\n* Anonymous or external sharing links (AnonymousLinkCreated, SharingSet).\n\nWHERE TO FIND IT:\n\n* Purview: Audit > New search, user = the UPN, activities blank, range T0 minus 2 days to now. Filter the export on the operations above.\n* Entra: Enterprise applications > filter by user consent; Users > [user] > Authentication methods.\n* Exchange admin center: Mailboxes > [user] > Mail flow / forwarding; Outlook rules.\n* SharePoint admin center or the site's Manage access for sharing links created during the incident.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, filtering ActionType on the operations listed above for the user.",
+      "instructions": "Attackers commonly set up ways to keep access or keep receiving data after a password reset.\n\nLook from 2 days before T0 to now for:\n\n* Inbox rules that forward, move or delete mail (New-InboxRule, Set-InboxRule, UpdateInboxRules).\n* Mailbox forwarding (Set-Mailbox).\n* OAuth app consents (Consent to application).\n* New MFA / security info (User registered security info, Update user).\n* Anonymous or external sharing links (AnonymousLinkCreated, SharingSet).\n\nWHERE TO FIND IT:\n\n* Purview: Audit > New search, user = the UPN, activities blank, range T0 minus 2 days to now. Filter the export on the operations above.\n* Entra: Enterprise applications > filter by user consent; Users > [user] > Authentication methods.\n* Exchange admin center: Mailboxes > [user] > Mail flow / forwarding; Outlook rules.\n* SharePoint admin center or the site's Manage access for sharing links created during the incident.\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents, filtering ActionType on the operations listed above for the user.",
+      "nextNode": "scope_exposure",
+      "nextStep": "scope_exposure",
+      "onComplete": "scope_exposure",
+      "then": "scope_exposure"
+    },
+    "scope_exposure": {
+      "type": "step",
+      "title": "Document data exposure",
+      "description": "Build the exposure list the client will use for impact and notification decisions.\n\n* From the exported hunt or Purview CSV, list every unique file (FileName + SiteUrl) touched by the attacker's session or IP.\n* Report Downloaded and Accessed counts separately; count FileAccessed as exposed.\n* Flag sensitive content: PII, financial, legal, health, credentials or secrets.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents (export of the scope hunt) for the file list. Table: DeviceFileEvents to check whether a .zip from SharePoint landed on a managed device (Schema tab > Devices).\n* Purview: the Audit export from earlier steps.",
+      "evidence": [
+        {
+          "label": "Unique files downloaded",
+          "prompt": "Unique files downloaded",
+          "text": "Unique files downloaded",
+          "name": "Unique files downloaded",
+          "placeholder": "Unique files downloaded",
+          "id": "scope_exposure_1"
+        },
+        {
+          "label": "Unique files accessed (not downloaded)",
+          "prompt": "Unique files accessed (not downloaded)",
+          "text": "Unique files accessed (not downloaded)",
+          "name": "Unique files accessed (not downloaded)",
+          "placeholder": "Unique files accessed (not downloaded)",
+          "id": "scope_exposure_2"
+        },
+        {
+          "label": "Sensitive data types identified",
+          "prompt": "Sensitive data types identified",
+          "text": "Sensitive data types identified",
+          "name": "Sensitive data types identified",
+          "placeholder": "Sensitive data types identified",
+          "id": "scope_exposure_3"
+        },
+        {
+          "label": "Exposure list filename",
+          "prompt": "Exposure list filename",
+          "text": "Exposure list filename",
+          "name": "Exposure list filename",
+          "placeholder": "Exposure list filename",
+          "id": "scope_exposure_4"
+        }
+      ],
+      "next": "prevention",
+      "kind": "step",
+      "id": "scope_exposure",
+      "body": "Build the exposure list the client will use for impact and notification decisions.\n\n* From the exported hunt or Purview CSV, list every unique file (FileName + SiteUrl) touched by the attacker's session or IP.\n* Report Downloaded and Accessed counts separately; count FileAccessed as exposed.\n* Flag sensitive content: PII, financial, legal, health, credentials or secrets.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents (export of the scope hunt) for the file list. Table: DeviceFileEvents to check whether a .zip from SharePoint landed on a managed device (Schema tab > Devices).\n* Purview: the Audit export from earlier steps.",
+      "content": "Build the exposure list the client will use for impact and notification decisions.\n\n* From the exported hunt or Purview CSV, list every unique file (FileName + SiteUrl) touched by the attacker's session or IP.\n* Report Downloaded and Accessed counts separately; count FileAccessed as exposed.\n* Flag sensitive content: PII, financial, legal, health, credentials or secrets.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents (export of the scope hunt) for the file list. Table: DeviceFileEvents to check whether a .zip from SharePoint landed on a managed device (Schema tab > Devices).\n* Purview: the Audit export from earlier steps.",
+      "text": "Build the exposure list the client will use for impact and notification decisions.\n\n* From the exported hunt or Purview CSV, list every unique file (FileName + SiteUrl) touched by the attacker's session or IP.\n* Report Downloaded and Accessed counts separately; count FileAccessed as exposed.\n* Flag sensitive content: PII, financial, legal, health, credentials or secrets.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents (export of the scope hunt) for the file list. Table: DeviceFileEvents to check whether a .zip from SharePoint landed on a managed device (Schema tab > Devices).\n* Purview: the Audit export from earlier steps.",
+      "details": "Build the exposure list the client will use for impact and notification decisions.\n\n* From the exported hunt or Purview CSV, list every unique file (FileName + SiteUrl) touched by the attacker's session or IP.\n* Report Downloaded and Accessed counts separately; count FileAccessed as exposed.\n* Flag sensitive content: PII, financial, legal, health, credentials or secrets.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents (export of the scope hunt) for the file list. Table: DeviceFileEvents to check whether a .zip from SharePoint landed on a managed device (Schema tab > Devices).\n* Purview: the Audit export from earlier steps.",
+      "guidance": "Build the exposure list the client will use for impact and notification decisions.\n\n* From the exported hunt or Purview CSV, list every unique file (FileName + SiteUrl) touched by the attacker's session or IP.\n* Report Downloaded and Accessed counts separately; count FileAccessed as exposed.\n* Flag sensitive content: PII, financial, legal, health, credentials or secrets.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents (export of the scope hunt) for the file list. Table: DeviceFileEvents to check whether a .zip from SharePoint landed on a managed device (Schema tab > Devices).\n* Purview: the Audit export from earlier steps.",
+      "instructions": "Build the exposure list the client will use for impact and notification decisions.\n\n* From the exported hunt or Purview CSV, list every unique file (FileName + SiteUrl) touched by the attacker's session or IP.\n* Report Downloaded and Accessed counts separately; count FileAccessed as exposed.\n* Flag sensitive content: PII, financial, legal, health, credentials or secrets.\n\nWHERE TO FIND IT:\n\n* Defender Advanced Hunting: security.microsoft.com > Hunting > Advanced hunting (older menus: Investigation & response > Hunting > Advanced hunting). Results are always UTC. Table: CloudAppEvents (export of the scope hunt) for the file list. Table: DeviceFileEvents to check whether a .zip from SharePoint landed on a managed device (Schema tab > Devices).\n* Purview: the Audit export from earlier steps.",
+      "nextNode": "prevention",
+      "nextStep": "prevention",
+      "onComplete": "prevention",
+      "then": "prevention"
+    },
+    "prevention": {
+      "type": "step",
+      "title": "Recommend hardening",
+      "description": "* Conditional Access: Conditions > Authentication flows > Device code flow > Block for all users. Run in report-only for a week first and exclude legitimate edge cases (Teams Rooms, Surface Hubs, admin CLI on headless servers).\n* Require compliant or managed devices, or token protection, for SharePoint/OneDrive where licensing allows.\n* Export Entra sign-in logs to a SIEM or Log Analytics for retention beyond 30 days.\n* User awareness on device code and AiTM phishing if either was involved.",
+      "evidence": [
+        {
+          "label": "Recommendations delivered (list)",
+          "prompt": "Recommendations delivered (list)",
+          "text": "Recommendations delivered (list)",
+          "name": "Recommendations delivered (list)",
+          "placeholder": "Recommendations delivered (list)",
+          "id": "prevention_1"
+        },
+        {
+          "label": "Client owner / due date",
+          "prompt": "Client owner / due date",
+          "text": "Client owner / due date",
+          "name": "Client owner / due date",
+          "placeholder": "Client owner / due date",
+          "id": "prevention_2"
+        }
+      ],
+      "next": "close_compromise",
+      "kind": "step",
+      "id": "prevention",
+      "body": "* Conditional Access: Conditions > Authentication flows > Device code flow > Block for all users. Run in report-only for a week first and exclude legitimate edge cases (Teams Rooms, Surface Hubs, admin CLI on headless servers).\n* Require compliant or managed devices, or token protection, for SharePoint/OneDrive where licensing allows.\n* Export Entra sign-in logs to a SIEM or Log Analytics for retention beyond 30 days.\n* User awareness on device code and AiTM phishing if either was involved.",
+      "content": "* Conditional Access: Conditions > Authentication flows > Device code flow > Block for all users. Run in report-only for a week first and exclude legitimate edge cases (Teams Rooms, Surface Hubs, admin CLI on headless servers).\n* Require compliant or managed devices, or token protection, for SharePoint/OneDrive where licensing allows.\n* Export Entra sign-in logs to a SIEM or Log Analytics for retention beyond 30 days.\n* User awareness on device code and AiTM phishing if either was involved.",
+      "text": "* Conditional Access: Conditions > Authentication flows > Device code flow > Block for all users. Run in report-only for a week first and exclude legitimate edge cases (Teams Rooms, Surface Hubs, admin CLI on headless servers).\n* Require compliant or managed devices, or token protection, for SharePoint/OneDrive where licensing allows.\n* Export Entra sign-in logs to a SIEM or Log Analytics for retention beyond 30 days.\n* User awareness on device code and AiTM phishing if either was involved.",
+      "details": "* Conditional Access: Conditions > Authentication flows > Device code flow > Block for all users. Run in report-only for a week first and exclude legitimate edge cases (Teams Rooms, Surface Hubs, admin CLI on headless servers).\n* Require compliant or managed devices, or token protection, for SharePoint/OneDrive where licensing allows.\n* Export Entra sign-in logs to a SIEM or Log Analytics for retention beyond 30 days.\n* User awareness on device code and AiTM phishing if either was involved.",
+      "guidance": "* Conditional Access: Conditions > Authentication flows > Device code flow > Block for all users. Run in report-only for a week first and exclude legitimate edge cases (Teams Rooms, Surface Hubs, admin CLI on headless servers).\n* Require compliant or managed devices, or token protection, for SharePoint/OneDrive where licensing allows.\n* Export Entra sign-in logs to a SIEM or Log Analytics for retention beyond 30 days.\n* User awareness on device code and AiTM phishing if either was involved.",
+      "instructions": "* Conditional Access: Conditions > Authentication flows > Device code flow > Block for all users. Run in report-only for a week first and exclude legitimate edge cases (Teams Rooms, Surface Hubs, admin CLI on headless servers).\n* Require compliant or managed devices, or token protection, for SharePoint/OneDrive where licensing allows.\n* Export Entra sign-in logs to a SIEM or Log Analytics for retention beyond 30 days.\n* User awareness on device code and AiTM phishing if either was involved.",
+      "nextNode": "close_compromise",
+      "nextStep": "close_compromise",
+      "onComplete": "close_compromise",
+      "then": "close_compromise"
+    },
+    "close_benign": {
+      "type": "end",
+      "title": "Close - Benign (authorized activity)",
+      "description": "* Document who confirmed, when, and the business reason.\n* If this is a recurring legitimate pattern for the user, consider tuning the detection.",
+      "evidence": [
+        {
+          "label": "Closure justification",
+          "prompt": "Closure justification",
+          "text": "Closure justification",
+          "name": "Closure justification",
+          "placeholder": "Closure justification",
+          "id": "close_benign_1"
+        },
+        {
+          "label": "Tuning recommended? (Y/N)",
+          "prompt": "Tuning recommended? (Y/N)",
+          "text": "Tuning recommended? (Y/N)",
+          "name": "Tuning recommended? (Y/N)",
+          "placeholder": "Tuning recommended? (Y/N)",
+          "id": "close_benign_2"
+        }
+      ],
+      "outcome": "benign",
+      "kind": "end",
+      "id": "close_benign",
+      "body": "* Document who confirmed, when, and the business reason.\n* If this is a recurring legitimate pattern for the user, consider tuning the detection.",
+      "content": "* Document who confirmed, when, and the business reason.\n* If this is a recurring legitimate pattern for the user, consider tuning the detection.",
+      "text": "* Document who confirmed, when, and the business reason.\n* If this is a recurring legitimate pattern for the user, consider tuning the detection.",
+      "details": "* Document who confirmed, when, and the business reason.\n* If this is a recurring legitimate pattern for the user, consider tuning the detection.",
+      "guidance": "* Document who confirmed, when, and the business reason.\n* If this is a recurring legitimate pattern for the user, consider tuning the detection.",
+      "instructions": "* Document who confirmed, when, and the business reason.\n* If this is a recurring legitimate pattern for the user, consider tuning the detection."
+    },
+    "close_compromise": {
+      "type": "end",
+      "title": "Close - Confirmed account compromise, contained",
+      "description": "* Attach the timeline: initial access vector, session start, T0, exfiltration scope, containment actions and times.\n* Deliver the exposure list and recommendations to the client.",
+      "evidence": [
+        {
+          "label": "Initial access vector",
+          "prompt": "Initial access vector",
+          "text": "Initial access vector",
+          "name": "Initial access vector",
+          "placeholder": "Initial access vector",
+          "id": "close_compromise_1"
+        },
+        {
+          "label": "Final timeline summary",
+          "prompt": "Final timeline summary",
+          "text": "Final timeline summary",
+          "name": "Final timeline summary",
+          "placeholder": "Final timeline summary",
+          "id": "close_compromise_2"
+        },
+        {
+          "label": "Case closed by / time",
+          "prompt": "Case closed by / time",
+          "text": "Case closed by / time",
+          "name": "Case closed by / time",
+          "placeholder": "Case closed by / time",
+          "id": "close_compromise_3"
+        }
+      ],
+      "outcome": "true_positive",
+      "severity": "high",
+      "kind": "end",
+      "id": "close_compromise",
+      "body": "* Attach the timeline: initial access vector, session start, T0, exfiltration scope, containment actions and times.\n* Deliver the exposure list and recommendations to the client.",
+      "content": "* Attach the timeline: initial access vector, session start, T0, exfiltration scope, containment actions and times.\n* Deliver the exposure list and recommendations to the client.",
+      "text": "* Attach the timeline: initial access vector, session start, T0, exfiltration scope, containment actions and times.\n* Deliver the exposure list and recommendations to the client.",
+      "details": "* Attach the timeline: initial access vector, session start, T0, exfiltration scope, containment actions and times.\n* Deliver the exposure list and recommendations to the client.",
+      "guidance": "* Attach the timeline: initial access vector, session start, T0, exfiltration scope, containment actions and times.\n* Deliver the exposure list and recommendations to the client.",
+      "instructions": "* Attach the timeline: initial access vector, session start, T0, exfiltration scope, containment actions and times.\n* Deliver the exposure list and recommendations to the client."
+    }
+  }
+}
